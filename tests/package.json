@@ -3,5 +3,5 @@
   "private": true,
   "description": "Headless tests for Pixelwell tools (jsdom + @napi-rs/canvas).",
   "scripts": { "test": "node run-tools.cjs", "smoke": "node smoke-home.cjs" },
-  "devDependencies": { "jsdom": "^26.0.0", "@napi-rs/canvas": "^0.1.80" }
+  "devDependencies": { "jsdom": "^31.1.0", "@napi-rs/canvas": "^0.1.80" }
 }

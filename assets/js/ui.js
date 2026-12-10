@@ -10,11 +10,18 @@
   /* ------------------------------------------------------------------ *
    * Sample image (so every tool can be tried without a file)
    * ------------------------------------------------------------------ */
-  PW.sampleImage = function (w, h2) {
+  const SAMPLE_LOOKS = [
+    { sky: ['#f3b38a', '#f6d7b0', '#cfe0da'], hills: ['#9bb3a2', '#5f8a78', '#2f5d54', '#1d3b37'], name: 'sample-landscape' },
+    { sky: ['#8fb8de', '#cfe3ef', '#eef3ea'], hills: ['#a9c3b0', '#78a08a', '#4b7565', '#2c4a42'], name: 'sample-morning' },
+    { sky: ['#2b2d5c', '#7a5a8c', '#e7a58a'], hills: ['#6a5d7b', '#4a4260', '#2e2a42', '#1a1828'], name: 'sample-dusk' },
+    { sky: ['#f0c27a', '#f6e2b8', '#f3e9d6'], hills: ['#d9a66b', '#c4844c', '#9c5f35', '#6e3f22'], name: 'sample-desert' },
+  ];
+  PW.sampleImage = function (w, h2, variant) {
     w = w || 1600; h2 = h2 || 1067;
+    const look = SAMPLE_LOOKS[(variant || 0) % SAMPLE_LOOKS.length];
     const c = PW.createCanvas(w, h2), x = PW.ctx2d(c);
     const sky = x.createLinearGradient(0, 0, 0, h2 * 0.7);
-    sky.addColorStop(0, '#f3b38a'); sky.addColorStop(0.45, '#f6d7b0'); sky.addColorStop(1, '#cfe0da');
+    sky.addColorStop(0, look.sky[0]); sky.addColorStop(0.45, look.sky[1]); sky.addColorStop(1, look.sky[2]);
     x.fillStyle = sky; x.fillRect(0, 0, w, h2);
     // sun
     const sun = x.createRadialGradient(w * 0.68, h2 * 0.36, 0, w * 0.68, h2 * 0.36, w * 0.16);
@@ -22,7 +29,7 @@
     x.fillStyle = sun; x.fillRect(0, 0, w, h2);
     x.fillStyle = '#fff6e2'; x.beginPath(); x.arc(w * 0.68, h2 * 0.36, w * 0.045, 0, Math.PI * 2); x.fill();
     // hills
-    const hills = [['#9bb3a2', 0.55, 0.06, 1.3], ['#5f8a78', 0.63, 0.07, 2.1], ['#2f5d54', 0.72, 0.05, 3.3], ['#1d3b37', 0.83, 0.04, 4.7]];
+    const hills = [[look.hills[0], 0.55, 0.06, 1.3], [look.hills[1], 0.63, 0.07, 2.1], [look.hills[2], 0.72, 0.05, 3.3], [look.hills[3], 0.83, 0.04, 4.7]];
     hills.forEach(([col, base, amp, f], k) => {
       x.fillStyle = col; x.beginPath(); x.moveTo(0, h2);
       for (let i = 0; i <= 64; i++) { const t = i / 64; x.lineTo(t * w, h2 * (base - amp * Math.sin(t * Math.PI * f + k) - amp * 0.5 * Math.sin(t * 9 + k * 2))); }
@@ -38,7 +45,7 @@
     const d = x.getImageData(0, 0, w, h2), a = d.data, rnd = PW.rng(7);
     for (let i = 0; i < a.length; i += 4) { const n = (rnd() - 0.5) * 10; a[i] += n; a[i + 1] += n; a[i + 2] += n; }
     x.putImageData(d, 0, 0);
-    return PW.makeSource(c, 'sample-landscape.png');
+    return PW.makeSource(c, look.name + '.png');
   };
 
   /* ------------------------------------------------------------------ *
@@ -55,7 +62,11 @@
     const choose = h('button', { class: 'btn btn-primary btn-lg', type: 'button', onClick: () => input.click() },
       PW.icon('upload', 18), o.multiple ? 'Choose images' : 'Choose an image');
     const sampleBtn = o.sample === false ? null : h('button', { class: 'btn btn-ghost', type: 'button',
-      onClick: () => o.onSample ? o.onSample() : o.onFiles(null, PW.sampleImage()) }, 'or try a sample');
+      onClick: async () => {
+        if (o.onSample) return o.onSample();
+        if (!o.multiple) return o.onFiles(null, PW.sampleImage());
+        for (let i = 0; i < 3; i++) await o.onFiles(null, PW.sampleImage(1200, 800, i));
+      } }, o.multiple ? 'or try samples' : 'or try a sample');
     const zone = h('div', { class: 'dropzone', tabindex: '0', role: 'button', 'aria-label': o.title || 'Choose an image' },
       h('div', { class: 'dz-art', 'aria-hidden': 'true' },
         h('span', { class: 'dz-card c1' }), h('span', { class: 'dz-card c2' }),
@@ -447,7 +458,7 @@
     (async () => {
       const wanted = formats;
       const avail = [];
-      for (const f of wanted) if (f === 'source' || (await PW.canEncode(f))) avail.push(f);
+      for (const f of wanted) if (f === 'source' || !['png', 'jpeg', 'webp', 'avif', 'bmp'].includes(f) || (await PW.canEncode(f))) avail.push(f);
       formats = avail;
       if (!formats.includes(st.format)) st.format = formats[0];
       buildFormats(); refreshQ(); estimate();
@@ -656,6 +667,60 @@
     return h('div', { class: 'tool-error' }, PW.icon('circle-alert', 18), h('span', null, msg));
   };
 
+
+  /* ------------------------------------------------------------------ *
+   * PW.shell: the frame for custom tools (dropzone -> workspace)
+   * ------------------------------------------------------------------ */
+  /**
+   * PW.shell(root, {
+   *   multiple, accept, title, hint, icon,
+   *   mode: 'image' (default, sources are decoded images) | 'file' (raw File objects),
+   *   wide: false,            // full-width main column
+   *   stage: true,            // create a ui.stage() in the main column
+   *   panelTitle: 'Settings',
+   *   start: false,           // build the workspace right away (tools that need no input)
+   *   onReady(shell),         // called once when the workspace is first built
+   *   onLoad(items, shell),   // called after every load with the new items (sources or files)
+   *   onReset(shell)
+   * }) -> shell { load(files, sample), items, ws, stage, main, panelBody, footer, dz, root }
+   * A sample (from the "try a sample" button) is a source object; in 'file' mode it is
+   * converted to a PNG File first.
+   */
+  PW.shell = function (root, o) {
+    o = o || {};
+    const sh = { root, items: [], ws: null, stage: null };
+    const dz = ui.dropzone({ multiple: o.multiple, accept: o.accept, title: o.title, hint: o.hint, icon: o.icon, sample: o.sample,
+      onFiles: (files, sample) => sh.load(files, sample) });
+    sh.dz = dz;
+    function build() {
+      if (sh.ws) return;
+      if (dz.parentNode) dz.parentNode.removeChild(dz);
+      sh.ws = ui.workspace({ wide: o.wide, title: o.panelTitle, onReset: o.start ? null : () => {
+        sh.items = []; if (sh.ws.root.parentNode) sh.ws.root.parentNode.removeChild(sh.ws.root); sh.ws = null; sh.stage = null; root.appendChild(dz); if (o.onReset) o.onReset(sh);
+      } });
+      sh.main = sh.ws.main; sh.panelBody = sh.ws.panelBody; sh.footer = sh.ws.footer;
+      if (o.stage !== false) { sh.stage = ui.stage(); sh.main.appendChild(sh.stage); }
+      root.appendChild(sh.ws.root);
+      if (o.onReady) o.onReady(sh);
+    }
+    sh.load = async function (files, sample) {
+      const add = [];
+      if (o.mode === 'file') {
+        if (sample) { const b = await PW.encode(sample.canvas, 'png'); add.push(new File([b], (sample.base || 'sample') + '.png', { type: 'image/png' })); }
+        if (files) for (const f of files) add.push(f);
+      } else {
+        if (sample) add.push(sample);
+        if (files) for (const f of files) { try { add.push(await PW.readImage(f)); } catch (e) { PW.toast((f.name || 'File') + ': ' + e.message, 'error'); } }
+      }
+      if (!add.length) return;
+      sh.items = o.multiple ? sh.items.concat(add) : add.slice(0, 1);
+      build();
+      if (o.onLoad) await o.onLoad(add, sh);
+    };
+    if (o.start) build(); else root.appendChild(dz);
+    return sh;
+  };
+
   /* ------------------------------------------------------------------ *
    * PW.simpleTool: the common "image(s) in -> options -> image out" tool
    * ------------------------------------------------------------------ */
@@ -674,6 +739,10 @@
    *   suffix: '-edited',           // added to the download name
    *   caption(src, out, opts) -> string
    *   setup(api)                   // optional hook after the workspace is built
+   *   onLoad(api)                  // after images are (re)loaded, before the first render
+   *   afterRender(api, out, prev)  // after each preview render (prev = {src, scale})
+   *   onOption(api, key)           // a control changed (before the re-render)
+   *   renderOnExport: false        // re-render the preview when export format/quality change
    * }
    */
   PW.simpleTool = function (spec) {
@@ -745,7 +814,7 @@
           const p = spec.presets.find((x) => x.label === o.value); Object.assign(opts, p.values); opts.__preset = p.label; panel.refresh(); render(); saveOpts();
         } }], opts, () => {}));
       }
-      panel = ui.panel(spec.controls || [], opts, (k) => { if (k !== '__preset') opts.__preset = null; render(); saveOpts(); });
+      panel = ui.panel(spec.controls || [], opts, (k) => { if (k !== '__preset') opts.__preset = null; if (spec.onOption) spec.onOption(api, k); render(); saveOpts(); });
       ws.panelBody.appendChild(panel);
       errBox = h('div');
       ws.panelBody.appendChild(errBox);
@@ -806,6 +875,7 @@
         const src = sources[sel];
         stage.caption(spec.caption ? spec.caption(src, out, opts) : (src.name + ' · ' + src.width + ' × ' + src.height));
         bar.estimate();
+        if (spec.afterRender) spec.afterRender(api, out, p);
       } catch (e) {
         console.error(e);
         PW.clear(errBox).appendChild(ui.error(e.message || String(e)));

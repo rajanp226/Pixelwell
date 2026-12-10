@@ -553,6 +553,28 @@
   PW.define = function (id, def) { PW.tools[id] = def; def.id = id; if (PW._onDefine) PW._onDefine(id); return def; };
 
   /** Settings remembered per tool between visits (localStorage). */
+
+  /** Inject a tool's own CSS once. PW.addStyle('my-tool', '.x{...}') */
+  PW.addStyle = function (id, css) {
+    if (document.getElementById('pw-style-' + id)) return;
+    const st = document.createElement('style'); st.id = 'pw-style-' + id; st.textContent = css;
+    document.head.appendChild(st);
+  };
+  /** Measure a CSS font string for canvas text, waiting for web fonts to be ready. */
+  PW.fontsReady = async function (font) {
+    try {
+      if (!document.fonts) return;
+      if (font) await document.fonts.load(font, 'Aa');
+      await document.fonts.ready;
+    } catch (e) { /* ignore: system font fallback */ }
+  };
+  /** Common font stacks available offline (bundled) plus safe system fonts. */
+  PW.FONTS = [
+    ['Instrument Sans', 'Instrument Sans'], ['Fraunces', 'Fraunces (serif)'], ['Anton', 'Anton (impact)'], ['Caveat', 'Caveat (handwritten)'],
+    ['JetBrains Mono', 'JetBrains Mono'], ['Arial', 'Arial'], ['Georgia', 'Georgia'], ['Times New Roman', 'Times New Roman'],
+    ['Courier New', 'Courier New'], ['Impact', 'Impact'], ['Trebuchet MS', 'Trebuchet MS'], ['Verdana', 'Verdana'],
+  ];
+
   PW.store = {
     get(key, fallback) { try { const v = localStorage.getItem('pw:' + key); return v == null ? fallback : JSON.parse(v); } catch (e) { return fallback; } },
     set(key, v) { try { localStorage.setItem('pw:' + key, JSON.stringify(v)); } catch (e) { /* private mode */ } },
