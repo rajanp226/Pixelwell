@@ -40,7 +40,7 @@
 
     // Effects & filters
     ['image-filters', 'Photo Filters', 'effects', 'aperture', 'Sixteen hand-tuned film looks with adjustable strength.', 'filter preset look noir warm matte vintage'],
-    ['image-effects', 'Image Effects', 'effects', 'sparkles', 'Twenty-four effects, from posterize to glitch, each with settings.', 'grayscale sepia invert posterize threshold solarize emboss glitch'],
+    ['image-effects', 'Image Effects', 'effects', 'sparkles', 'Twenty-eight effects, from duotone and halftone to glitch, each with settings.', 'grayscale sepia invert posterize threshold solarize emboss glitch duotone halftone sketch edges'],
     ['duotone', 'Duotone', 'effects', 'blend', 'Map shadows and highlights to two colours.', 'duotone two tone color gradient map'],
     ['halftone', 'Halftone', 'effects', 'grip', 'Comic and print-style dot screens in mono or CMYK.', 'halftone dots comic print cmyk pop art'],
     ['photo-to-sketch', 'Photo to Sketch', 'effects', 'pencil', 'Turn a photo into pencil, charcoal or coloured-pencil art.', 'sketch pencil drawing charcoal'],

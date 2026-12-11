@@ -28,7 +28,8 @@
       const base = src.full ? resized(src.full, opts) : resized(src, opts);
       if (ctx.final) return base; // the export bar encodes with the chosen format and quality
       // Preview: encode at the chosen settings, decode, show at preview size.
-      const fmt = ctx.ex.format === 'source' ? (PW.EXT[(src.full || src).type] === 'jpg' ? 'jpeg' : 'png') : ctx.ex.format;
+      const srcExt = PW.EXT[(src.full || src).type];
+      const fmt = ctx.ex.format === 'source' ? (srcExt === 'jpg' ? 'jpeg' : ['png', 'webp', 'avif'].includes(srcExt) ? srcExt : 'png') : ctx.ex.format;
       let blob;
       try { blob = await PW.encode(base, fmt, { quality: ctx.ex.quality / 100 }); }
       catch (e) { return PW.cloneCanvas(base, src.width, src.height); }

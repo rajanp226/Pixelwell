@@ -1,4 +1,4 @@
-/* Image Effects: 24 effects, each with its own settings, picked from a searchable grid
+/* Image Effects: 28 effects, each with its own settings, picked from a searchable grid
  * that shows each effect on your own photo. A mix slider blends the result with the original. */
 (function (PW) {
   'use strict';
@@ -88,6 +88,69 @@
           { type: 'color', key: 'thLight', label: 'Light colour' }] },
       ],
       fn: (d, o) => { const A = PW.hexToRgb(o.thDark), B = PW.hexToRgb(o.thLight); return mapPx(d, (a, i) => { const c = lum(a[i], a[i + 1], a[i + 2]) >= o.thLevel ? B : A; a[i] = c.r; a[i + 1] = c.g; a[i + 2] = c.b; }); } },
+    { id: 'duotone', label: 'Duotone', tags: 'two tone gradient map colour',
+      defaults: { duoDark: '#1d2b53', duoLight: '#ff9f7a' },
+      controls: [{ type: 'row', items: [
+        { type: 'color', key: 'duoDark', label: 'Shadows' },
+        { type: 'color', key: 'duoLight', label: 'Highlights' }] }],
+      fn: (d, o) => { const A = PW.hexToRgb(o.duoDark), B = PW.hexToRgb(o.duoLight); return mapPx(d, (a, i) => { const t = lum(a[i], a[i + 1], a[i + 2]) / 255; a[i] = A.r + (B.r - A.r) * t; a[i + 1] = A.g + (B.g - A.g) * t; a[i + 2] = A.b + (B.b - A.b) * t; }); } },
+    { id: 'halftone', label: 'Halftone', tags: 'dots comic print newspaper',
+      defaults: { htCell: 10, htAngle: 45, htInk: '#151515', htPaper: '#fbf7ef' },
+      controls: [
+        { type: 'slider', key: 'htCell', label: 'Dot spacing', min: 3, max: 60, unit: ' px', reset: 10 },
+        { type: 'slider', key: 'htAngle', label: 'Screen angle', min: 0, max: 90, unit: '°', reset: 45 },
+        { type: 'row', items: [
+          { type: 'color', key: 'htInk', label: 'Ink' },
+          { type: 'color', key: 'htPaper', label: 'Paper' }] },
+      ],
+      fn: (d, o, s) => {
+        const w = d.width, hh = d.height, src = d.data, cell = Math.max(2, o.htCell * s);
+        const c = PW.createCanvas(w, hh), x = PW.ctx2d(c);
+        x.fillStyle = o.htPaper; x.fillRect(0, 0, w, hh); x.fillStyle = o.htInk;
+        const ang = (o.htAngle * Math.PI) / 180, ca = Math.cos(ang), sa = Math.sin(ang);
+        const R = Math.hypot(w, hh), n = Math.ceil(R / cell) + 1;
+        for (let v = -n; v <= n; v++) for (let u = -n; u <= n; u++) {
+          // cell centre in rotated screen space, mapped back to the image
+          const cu = (u + 0.5) * cell, cv = (v + 0.5) * cell;
+          const px = w / 2 + cu * ca - cv * sa, py = hh / 2 + cu * sa + cv * ca;
+          if (px < -cell || py < -cell || px > w + cell || py > hh + cell) continue;
+          const sx = clamp(Math.round(px), 0, w - 1), sy = clamp(Math.round(py), 0, hh - 1), i = (sy * w + sx) * 4;
+          const dark = 1 - lum(src[i], src[i + 1], src[i + 2]) / 255;
+          if (dark <= 0.01) continue;
+          // area of the dot matches the darkness of the cell
+          const r = Math.min(cell * 0.75, Math.sqrt((dark * cell * cell) / Math.PI));
+          x.beginPath(); x.arc(px, py, r, 0, Math.PI * 2); x.fill();
+        }
+        const out = PW.getData(c), od = out.data;
+        for (let i = 3; i < od.length; i += 4) od[i] = src[i];
+        return out;
+      } },
+    { id: 'sketch', label: 'Sketch', tags: 'pencil drawing line art',
+      defaults: { skDetail: 8, skDark: 60 },
+      controls: [
+        { type: 'slider', key: 'skDetail', label: 'Line width', min: 1, max: 30, unit: ' px', reset: 8 },
+        { type: 'slider', key: 'skDark', label: 'Darkness', min: 0, max: 100, unit: '%', reset: 60 },
+      ],
+      fn: (d, o, s) => {
+        const g = mapPx(d, (a, i) => { const l = lum(a[i], a[i + 1], a[i + 2]); a[i] = a[i + 1] = a[i + 2] = 255 - l; });
+        const b = PW.px.blur(g, Math.max(0.5, o.skDetail * s)).data, gam = 1 + (o.skDark / 100) * 3;
+        return mapPx(d, (a, i) => {
+          const base = lum(a[i], a[i + 1], a[i + 2]), inv = b[i];
+          let v = inv >= 255 ? 255 : Math.min(255, (base * 255) / (255 - inv));
+          v = 255 * Math.pow(v / 255, gam);
+          a[i] = a[i + 1] = a[i + 2] = v;
+        });
+      } },
+    { id: 'edges', label: 'Edges', tags: 'outline line art sobel contour',
+      defaults: { edgeGain: 100, edgeInvert: true },
+      controls: [
+        { type: 'slider', key: 'edgeGain', label: 'Strength', min: 10, max: 400, unit: '%', reset: 100 },
+        { type: 'toggle', key: 'edgeInvert', label: 'Dark lines on white' },
+      ],
+      fn: (d, o) => {
+        const m = PW.px.sobel(d), k = o.edgeGain / 100;
+        return mapPx(d, (a, i) => { let v = Math.min(255, m[i >> 2] * 4 * k); if (o.edgeInvert) v = 255 - v; a[i] = a[i + 1] = a[i + 2] = v; });
+      } },
     { id: 'solarize', label: 'Solarize', tags: 'sabattier darkroom',
       defaults: { solTh: 128 },
       controls: [{ type: 'slider', key: 'solTh', label: 'Threshold', min: 0, max: 255, reset: 128 }],
@@ -535,7 +598,7 @@
 
   PW.define('image-effects', PW.simpleTool({
     title: 'Drop a photo to try effects',
-    hint: 'Twenty-four effects, each with its own settings. Add several photos to apply one effect to all of them.',
+    hint: 'Twenty-eight effects, each with its own settings. Add several photos to apply one effect to all of them.',
     multiple: true,
     defaults: DEFAULTS,
     controls,
@@ -573,6 +636,12 @@
         // Pixelate makes flat blocks.
         const pxd = px(await run({ effect: 'pixelate', pxBlock: 10 }));
         res.push({ name: 'pixelate makes flat 10 px blocks', ok: pxd[0] === pxd[9 * 4] && pxd[1] === pxd[(9 * 140 + 9) * 4 + 1] });
+        // Duotone colours lie between the two picks; edges on flat white is blank paper.
+        const dd2 = px(await run({ effect: 'duotone', duoDark: '#000000', duoLight: '#ff0000' })); let line = true;
+        for (let i = 0; i < dd2.length; i += 4) if (dd2[i + 1] > 1 || dd2[i + 2] > 1) { line = false; break; }
+        const ht = px(await run({ effect: 'halftone', htInk: '#000000', htPaper: '#ffffff' })); let inkPaper = 0;
+        for (let i = 0; i < ht.length; i += 4) if (ht[i] === ht[i + 1] && ht[i] === ht[i + 2]) inkPaper++;
+        res.push({ name: 'duotone stays on the colour line, halftone is ink on paper', ok: line && inkPaper === ht.length / 4 });
         // Every effect, and every setting at its min and max, runs and keeps the size.
         let all = true, changed = 0; const bad = [];
         for (const fx of EFFECTS) {
@@ -585,7 +654,7 @@
             for (const v of vals) { try { const o2 = await run({ effect: fx.id, [c.key]: v }); if (!o2.width) throw new Error('empty'); } catch (e) { all = false; bad.push(fx.id + '.' + c.key + '=' + v + ': ' + e.message); } }
           }
         }
-        res.push({ name: EFFECTS.length + ' effects all run with every setting at its limits', ok: all && EFFECTS.length === 24, info: bad.join('; ') });
+        res.push({ name: EFFECTS.length + ' effects all run with every setting at its limits', ok: all && EFFECTS.length === 28, info: bad.join('; ') });
         res.push({ name: 'every effect changes the image', ok: changed === EFFECTS.length, info: bad.join('; ') });
         return res;
       })();

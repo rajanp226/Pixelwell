@@ -851,7 +851,7 @@
         const c = await full(i);
         const f = bar.format();
         const fmt = ex.format === 'source' ? (PW.EXT[sources[i].type] === 'jpg' ? 'jpeg' : PW.EXT[sources[i].type] || 'png') : f;
-        const safeFmt = ['png', 'jpeg', 'webp', 'avif', 'bmp'].includes(fmt) ? fmt : 'png';
+        const safeFmt = ['png', 'jpeg', 'webp', 'avif'].includes(fmt) || (fmt === 'bmp' && ex.format !== 'source') ? fmt : 'png';
         files.push({ name: PW.fileName(sources[i].base + (spec.suffix || ''), safeFmt), blob: await PW.encode(c, safeFmt, { quality: ex.quality / 100 }) });
       }
       progress.set(1, 'Zipping…');

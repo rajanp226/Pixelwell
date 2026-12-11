@@ -1,5 +1,85 @@
 # Pixelwell
 
-Fifty image tools that run entirely in your browser. Nothing is uploaded.
+Image tools that run entirely in your browser. Compress, convert, resize, crop, edit, add effects, make mockups, favicons and GIFs, remove backgrounds, read or strip metadata, and more. Nothing is uploaded: every image stays on your device, and the site works offline.
 
-The full site is being built now. This README will grow with run and hosting steps.
+- Plain HTML, CSS and JavaScript. No build step, no server code, no tracking, no network requests.
+- Every library is bundled in `vendor/` with its licence.
+- Each tool is one file in `tools/`, loaded only when you open it.
+
+## Run it
+
+**Windows (nothing to install):** double-click `run.bat`. It starts a small local server using PowerShell, which comes with Windows, and opens the site in your browser. Close the black window to stop it.
+
+**Any computer:** you can also just double-click `index.html`. Everything works from the file too; a local server is only a little more reliable in some browsers.
+
+**macOS or Linux with Node.js:** `node scripts/serve.mjs` then open http://localhost:8765/
+
+**Python:** `python3 -m http.server 8765` in this folder, then open http://localhost:8765/
+
+## Put it online
+
+It is a static site, so any static host works. Upload the whole folder as it is.
+
+- **GitHub Pages:** in the repository settings, open Pages, choose "Deploy from a branch", pick `main` and `/ (root)`, and save. The site appears at `https://<user>.github.io/<repo>/`. The `.nojekyll` file is already there.
+- **Netlify:** drag the folder onto app.netlify.com/drop, or connect the repository. `netlify.toml` already sets the publish folder and useful headers. No build command is needed.
+- **Cloudflare Pages, Vercel, any web server:** publish the folder root. No build command, no output directory other than the root.
+
+Links use the `#/t/<tool-id>` form, so no server rewrites are needed.
+
+## The tools
+
+| Group | Tools |
+|---|---|
+| Convert and optimize | Image Compressor, Image Converter, Image Resizer, Batch Processor, Images to PDF, GIF Maker, GIF Frame Extractor, Image to Base64 |
+| Edit and adjust | Photo Editor, Image Cropper, Rotate and Flip, Blur Image, Sharpen Image, Vignette, Film Grain |
+| Effects and filters | Photo Filters, Image Effects, Duotone, Halftone, Photo to Sketch, Edge Detection, Pixel Art Maker, Colour Vision Simulator |
+| Compose and layout | Image Combiner, Screenshot Stitcher, Image Splitter, Contact Sheet, Sprite Sheet Generator, Image Compare, Border and Frame, Rounded Corners, Avatar Crop |
+| Frames and mockups | Screenshot Studio, Browser and Window Frame, Device Mockup |
+| Icons and web | Favicon Generator, Image to ICO, App Icon Generator, Placeholder Image, Palette Extractor |
+| Cutouts and backgrounds | Remove Solid Background, Green Screen Remover, Signature Extractor |
+| Text and fun | Meme Maker, Add Text, Watermark, ASCII Art |
+| Inspect and privacy | Metadata Viewer, Remove Metadata, Blur and Redact |
+
+The home page lists every tool with search (press `/`), and `Ctrl+K` (or `Cmd+K`) opens a quick tool switcher from anywhere.
+
+## Project layout
+
+```
+index.html            the page shell
+assets/css/style.css  the design system (light theme)
+assets/js/core.js     helpers: DOM, image reading and encoding, pixel operations, ZIP, storage
+assets/js/ui.js       UI kit: dropzone, settings panel, preview stage, export bar, crop box, simple-tool runner
+assets/js/registry.js the list of tools (id, name, group, icon, description)
+assets/js/app.js      home page, tool pages, search, router
+assets/js/icons.js    Lucide icons used by the site (generated)
+tools/<id>.js         one file per tool
+vendor/               bundled libraries and fonts, each with its licence
+tests/                headless tests for every tool
+docs/TOOL-GUIDE.md    how to write a tool
+run.bat, scripts/     local servers and the icon build script
+```
+
+## Add a tool
+
+1. Add a line to `assets/js/registry.js` with the id, name, group, Lucide icon name and a one-line description.
+2. Create `tools/<id>.js`. Most tools are a few dozen lines with `PW.simpleTool`; see `docs/TOOL-GUIDE.md` and the reference tools `tools/vignette.js` and `tools/image-crop.js`.
+3. If you used new icons, rebuild the icon file: `npm i lucide-static` somewhere, then `node scripts/build-icons.mjs <path to lucide-static/icons>`.
+
+## Tests
+
+```
+cd tests
+npm install
+node run-tools.cjs            # every tool
+node run-tools.cjs vignette   # just one
+```
+
+The runner loads the real site in jsdom with a real canvas. For every tool it tries each option value, mounts the tool with a sample image, and runs the tool's own checks on the output (pixel values, file bytes, ZIP and PDF contents, GIF frames, and so on). Sample images are in `tests/samples`. WebP and AVIF encoding cannot be tested in Node, so those paths are covered only in real browsers.
+
+## Browser support
+
+Current Chrome, Edge, Firefox and Safari. AVIF export appears only in browsers that can encode it (Chrome and Edge at the time of writing); WebP export is not available in older Safari versions. The site hides formats your browser cannot save.
+
+## Credits and licences
+
+Pixelwell's own code is released under the MIT licence (see `LICENSE`). Bundled third-party software and fonts keep their own licences, listed in `THIRD_PARTY.md`.

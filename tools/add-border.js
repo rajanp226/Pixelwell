@@ -108,6 +108,14 @@
       mat: 0, matPct: 0, matColor: '#f4efe6', radius: 0, ratio: 'none', shadow: false, shadowBlur: 40, shadowX: 0, shadowY: 16, shadowColor: '#000000', shadowOpacity: 35,
       pad: 0, bgMode: 'transparent', bg: '#f6f2eb', caption: '', captionFont: 'Caveat', captionSize: 7, captionColor: '#2b2b2b' },
     presets: PRESETS,
+    onOption(api, key) {
+      // A shadow needs room outside the frame; give it some the moment it is switched on.
+      const o = api.opts;
+      if (key === 'shadow' && o.shadow && !o.pad) {
+        o.pad = Math.min(400, Math.round(o.shadowBlur + Math.max(Math.abs(o.shadowX), Math.abs(o.shadowY))));
+        api.panel.refresh();
+      }
+    },
     controls: [
       { type: 'seg', key: 'style', label: 'Style', options: [['solid', 'Solid'], ['double', 'Double'], ['gradient', 'Gradient']] },
       { type: 'seg', key: 'unit', label: 'Sizes in', options: [['px', 'Pixels'], ['%', 'Percent of short side']] },
