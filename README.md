@@ -1,6 +1,6 @@
 # Pixelwell
 
-Image tools that run entirely in your browser. Compress, convert, resize, crop, edit, add effects, make mockups, favicons and GIFs, remove backgrounds, read or strip metadata, and more. Nothing is uploaded: every image stays on your device, and the site works offline.
+101 image tools that run entirely in your browser. Compress, convert, resize, crop, edit, add effects, make mockups, favicons and GIFs, turn PDFs into images, generate backgrounds and patterns, remove backgrounds, read or strip metadata, and more. Nothing is uploaded: every image stays on your device, and the site works offline.
 
 - Plain HTML, CSS and JavaScript. No build step, no server code, no tracking, no network requests.
 - Every library is bundled in `vendor/` with its licence.
@@ -30,15 +30,18 @@ Links use the `#/t/<tool-id>` form, so no server rewrites are needed.
 
 | Group | Tools |
 |---|---|
-| Convert and optimize | Image Compressor, Image Converter, Image Resizer, Batch Processor, Images to PDF, GIF Maker, GIF Frame Extractor, Image to Base64 |
-| Edit and adjust | Photo Editor, Image Cropper, Rotate and Flip, Blur Image, Sharpen Image, Vignette, Film Grain |
-| Effects and filters | Photo Filters, Image Effects, Duotone, Halftone, Photo to Sketch, Edge Detection, Pixel Art Maker, Colour Vision Simulator |
-| Compose and layout | Image Combiner, Screenshot Stitcher, Image Splitter, Contact Sheet, Sprite Sheet Generator, Image Compare, Border and Frame, Rounded Corners, Avatar Crop |
-| Frames and mockups | Screenshot Studio, Browser and Window Frame, Device Mockup |
-| Icons and web | Favicon Generator, Image to ICO, App Icon Generator, Placeholder Image, Palette Extractor |
-| Cutouts and backgrounds | Remove Solid Background, Green Screen Remover, Signature Extractor |
-| Text and fun | Meme Maker, Add Text, Watermark, ASCII Art |
-| Inspect and privacy | Metadata Viewer, Remove Metadata, Blur and Redact |
+| Optimize and batch | Image Compressor, Image Converter, Image Resizer, Batch Processor, Images to PDF, GIF Maker, GIF Frame Extractor, Image to Base64, Image Optimizer, Batch Resize, Batch Convert, Batch Compress, Batch Rotate, Batch Crop to Ratio, Rotate Flip and Crop |
+| Formats and PDF | JPG to PNG, PNG to JPG, JPG to WebP, PNG to WebP, WebP to JPG, WebP to PNG, AVIF to JPG, AVIF to PNG, BMP to PNG, GIF to PNG, SVG to PNG, PDF to Images, Extract Images from PDF |
+| Edit and adjust | Photo Editor, Image Cropper, Rotate and Flip, Blur Image, Sharpen Image, Vignette, Film Grain, Webcam Photo |
+| Quick adjustments | Grayscale, Sepia, Invert Colours, Posterize, Threshold, Emboss, Colorize, Gamma Correction, Hue Shift, Solarize, Pixelate, Flip Image |
+| Effects and filters | Photo Filters, Image Effects, Duotone, Halftone, Photo to Sketch, Edge Detection, Pixel Art Maker, Colour Vision Simulator, Colour Vision Grid |
+| Compose and layout | Image Combiner, Screenshot Stitcher, Side-by-Side Stitcher, Image Splitter, Contact Sheet, Sprite Sheet Generator, Image Compare, Border and Frame, Rounded Corners, Avatar Crop |
+| Frames and mockups | Screenshot Studio, Browser and Window Frame, Device Mockup, Mac Window Frame, Windows-Style Frame, Browser Mockup, Phone Mockup, Laptop Mockup |
+| Icons and web | Favicon Generator, Text Favicon, Image to ICO, App Icon Generator, Placeholder Image, Palette Extractor, Colour Picker |
+| Cutouts and backgrounds | Remove Solid Background, Remove White Background, Green Screen Remover, Signature Extractor |
+| Text and fun | Meme Maker, Add Text, Add Caption, Watermark, ASCII Art |
+| Inspect and privacy | Metadata Viewer, Remove Metadata, Blur and Redact, Image Dimensions, Image Viewer |
+| Generators | Background Generator, Mesh Gradient, Pattern Generator, Noise Texture, CSS Pattern Maker |
 
 The home page lists every tool with search (press `/`), and `Ctrl+K` (or `Cmd+K`) opens a quick tool switcher from anywhere.
 
@@ -78,7 +81,7 @@ The runner loads the real site in jsdom with a real canvas. For every tool it tr
 
 ## Browser support
 
-Current Chrome, Edge, Firefox and Safari. AVIF export appears only in browsers that can encode it (Chrome and Edge at the time of writing); WebP export is not available in older Safari versions. The site hides formats your browser cannot save.
+Current Chrome, Edge, Firefox and Safari. PDF pages are drawn with pdf.js; a PDF that relies on fonts it does not embed is drawn with your system's fonts. Webcam Photo needs camera permission and a secure page (https or localhost, which run.bat gives you). AVIF export appears only in browsers that can encode it (Chrome and Edge at the time of writing); WebP export is not available in older Safari versions. The site hides formats your browser cannot save.
 
 ## Credits and licences
 

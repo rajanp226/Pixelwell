@@ -4,7 +4,8 @@ Everything below is bundled in `vendor/` so the site works offline. Each folder 
 
 | Component | Version | Licence | Used for | Files |
 |---|---|---|---|---|
-| pdf-lib | 1.17.1 | MIT | Images to PDF, Contact Sheet PDF | `vendor/pdf-lib/` |
+| pdf.js (pdfjs-dist, legacy build) | 3.11.174 | Apache-2.0 | PDF to Images, Extract Images from PDF | `vendor/pdfjs/` |
+| pdf-lib | 1.17.1 | MIT | Images to PDF, Contact Sheet PDF, Extract Images from PDF | `vendor/pdf-lib/` |
 | fflate | 0.8.4 | MIT | ZIP downloads | `vendor/fflate/` |
 | gifenc | 1.0.3 | MIT | GIF Maker, GIF export | `vendor/gifenc/` |
 | gifuct-js | 2.1.2 | MIT | GIF Frame Extractor | `vendor/gifuct/` |

@@ -6,8 +6,10 @@
   'use strict';
 
   PW.CATEGORIES = [
-    { id: 'optimize', name: 'Convert & optimize', short: 'Optimize', icon: 'package', tint: 'pine', blurb: 'Smaller files, the right format, the right size.' },
+    { id: 'optimize', name: 'Optimize & batch', short: 'Optimize', icon: 'package', tint: 'pine', blurb: 'Smaller files, the right size, many at once.' },
+    { id: 'convert', name: 'Formats & PDF', short: 'Formats', icon: 'file-image', tint: 'plum', blurb: 'One-click conversions, SVG to PNG, and images in and out of PDFs.' },
     { id: 'edit', name: 'Edit & adjust', short: 'Edit', icon: 'sliders-horizontal', tint: 'persimmon', blurb: 'Crop, rotate, retouch and fine-tune.' },
+    { id: 'adjust', name: 'Quick adjustments', short: 'Adjust', icon: 'contrast', tint: 'sky', blurb: 'One job each: grayscale, invert, hue, gamma and more.' },
     { id: 'effects', name: 'Effects & filters', short: 'Effects', icon: 'sparkles', tint: 'plum', blurb: 'Looks, textures and stylised treatments.' },
     { id: 'compose', name: 'Compose & layout', short: 'Compose', icon: 'layout-grid', tint: 'ochre', blurb: 'Join, split, frame and arrange images.' },
     { id: 'frames', name: 'Frames & mockups', short: 'Mockups', icon: 'app-window', tint: 'sky', blurb: 'Present screenshots beautifully.' },
@@ -15,8 +17,6 @@
     { id: 'cutout', name: 'Cutouts & backgrounds', short: 'Cutouts', icon: 'scissors', tint: 'persimmon', blurb: 'Remove backgrounds and lift out subjects.' },
     { id: 'text', name: 'Text & fun', short: 'Text', icon: 'type', tint: 'ochre', blurb: 'Captions, memes, watermarks and ASCII art.' },
     { id: 'privacy', name: 'Inspect & privacy', short: 'Privacy', icon: 'shield-check', tint: 'sky', blurb: 'See what a file reveals, and hide it.' },
-    { id: 'convert', name: 'Format converters & PDF', short: 'Formats', icon: 'file-image', tint: 'plum', blurb: 'One-click conversions, SVG to PNG, and images in and out of PDFs.' },
-    { id: 'adjust', name: 'Quick adjustments', short: 'Adjust', icon: 'contrast', tint: 'sky', blurb: 'One job each: grayscale, invert, hue, gamma and more.' },
     { id: 'generate', name: 'Generators', short: 'Generate', icon: 'wallpaper', tint: 'ochre', blurb: 'Backgrounds, gradients, patterns and textures from scratch.' },
   ];
 
