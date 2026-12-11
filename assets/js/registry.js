@@ -15,6 +15,9 @@
     { id: 'cutout', name: 'Cutouts & backgrounds', short: 'Cutouts', icon: 'scissors', tint: 'persimmon', blurb: 'Remove backgrounds and lift out subjects.' },
     { id: 'text', name: 'Text & fun', short: 'Text', icon: 'type', tint: 'ochre', blurb: 'Captions, memes, watermarks and ASCII art.' },
     { id: 'privacy', name: 'Inspect & privacy', short: 'Privacy', icon: 'shield-check', tint: 'sky', blurb: 'See what a file reveals, and hide it.' },
+    { id: 'convert', name: 'Format converters & PDF', short: 'Formats', icon: 'file-image', tint: 'plum', blurb: 'One-click conversions, SVG to PNG, and images in and out of PDFs.' },
+    { id: 'adjust', name: 'Quick adjustments', short: 'Adjust', icon: 'contrast', tint: 'sky', blurb: 'One job each: grayscale, invert, hue, gamma and more.' },
+    { id: 'generate', name: 'Generators', short: 'Generate', icon: 'wallpaper', tint: 'ochre', blurb: 'Backgrounds, gradients, patterns and textures from scratch.' },
   ];
 
   // id, name, category, icon, one-line description, extra search keywords
@@ -86,6 +89,82 @@
     ['image-metadata', 'Metadata Viewer', 'privacy', 'info', 'Read EXIF, GPS, camera, IPTC and XMP details.', 'exif metadata gps camera iptc xmp'],
     ['remove-metadata', 'Remove Metadata', 'privacy', 'shield-off', 'Strip EXIF and GPS without re-encoding the image.', 'remove exif strip gps location privacy'],
     ['blur-redact', 'Blur & Redact', 'privacy', 'eye-off', 'Blur, pixelate or black out faces, names and numbers.', 'redact blur pixelate censor hide privacy'],
+
+    // ---- Added in the second round ----
+    // Convert & optimize: batch tools
+    ['image-optimizer', 'Image Optimizer', 'optimize', 'gauge', 'Smart one-click optimizing that picks the best format and quality.', 'optimize optimise smaller web auto best format'],
+    ['batch-resize', 'Batch Resize', 'optimize', 'maximize-2', 'Resize a whole set of images at once into one ZIP.', 'bulk resize many scale zip'],
+    ['batch-convert', 'Batch Convert', 'optimize', 'repeat', 'Convert many images to one format in one go.', 'bulk convert many format zip png jpg webp'],
+    ['batch-compress', 'Batch Compress', 'optimize', 'file-archive', 'Compress many images with one quality setting.', 'bulk compress many smaller zip'],
+    ['batch-rotate', 'Batch Rotate', 'optimize', 'rotate-3d', 'Rotate or flip a stack of images the same way.', 'bulk rotate flip many'],
+    ['batch-crop', 'Batch Crop to Ratio', 'optimize', 'square-dashed', 'Crop many images to the same aspect ratio.', 'bulk crop ratio square 16:9 many'],
+    ['image-transform', 'Rotate, Flip & Crop', 'optimize', 'square-stack', 'Rotate, flip and crop in one pass, for one image or many.', 'transform rotate flip crop batch'],
+
+    // Format converters & PDF
+    ['jpg-to-png', 'JPG to PNG', 'convert', 'file-image', 'Turn JPG photos into lossless PNG files.', 'jpeg jpg png convert'],
+    ['png-to-jpg', 'PNG to JPG', 'convert', 'file-image', 'Turn PNGs into smaller JPGs, with a fill for transparency.', 'png jpg jpeg convert transparent background'],
+    ['jpg-to-webp', 'JPG to WebP', 'convert', 'file-image', 'Make lighter WebP files from JPG photos.', 'jpg jpeg webp convert'],
+    ['png-to-webp', 'PNG to WebP', 'convert', 'file-image', 'Make WebP files from PNGs, keeping transparency.', 'png webp convert transparent'],
+    ['webp-to-jpg', 'WebP to JPG', 'convert', 'file-image', 'Open WebP files anywhere by turning them into JPGs.', 'webp jpg jpeg convert'],
+    ['webp-to-png', 'WebP to PNG', 'convert', 'file-image', 'Turn WebP into PNG, keeping transparency.', 'webp png convert'],
+    ['avif-to-jpg', 'AVIF to JPG', 'convert', 'file-image', 'Turn AVIF images into widely supported JPGs.', 'avif jpg jpeg convert'],
+    ['avif-to-png', 'AVIF to PNG', 'convert', 'file-image', 'Turn AVIF images into lossless PNGs.', 'avif png convert'],
+    ['bmp-to-png', 'BMP to PNG', 'convert', 'file-image', 'Shrink old BMP bitmaps into PNGs with no quality loss.', 'bmp bitmap png convert'],
+    ['gif-to-png', 'GIF to PNG', 'convert', 'file-image', 'Save a GIF, or any of its frames, as PNG.', 'gif png convert frame'],
+    ['svg-to-png', 'SVG to PNG', 'convert', 'code-xml', 'Render SVG at any size or scale as a crisp PNG.', 'svg vector png rasterize render'],
+    ['pdf-to-images', 'PDF to Images', 'convert', 'file-scan', 'Turn each PDF page into a PNG or JPG.', 'pdf pages png jpg render convert'],
+    ['pdf-images', 'Extract Images from PDF', 'convert', 'file-box', 'Pull out the pictures embedded in a PDF.', 'pdf extract images pictures embedded'],
+
+    // Quick adjustments
+    ['grayscale-image', 'Grayscale', 'adjust', 'droplet', 'Turn colour into black and white, your way.', 'grayscale greyscale black white monochrome'],
+    ['sepia-filter', 'Sepia', 'adjust', 'sunset', 'Warm, faded old-photo tones.', 'sepia vintage old brown'],
+    ['invert-image', 'Invert Colours', 'adjust', 'sun-moon', 'Make a negative of any image.', 'invert negative reverse colours'],
+    ['posterize-image', 'Posterize', 'adjust', 'swatch-book', 'Reduce to a few flat tones per channel.', 'posterize levels poster flat'],
+    ['threshold-image', 'Threshold', 'adjust', 'contrast', 'Pure black and white at a cut-off you choose.', 'threshold black white binary bitmap scan'],
+    ['emboss-image', 'Emboss', 'adjust', 'mountain', 'A raised, stamped relief look.', 'emboss relief stamp 3d'],
+    ['colorize-image', 'Colorize', 'adjust', 'paint-bucket', 'Tint an image with one colour.', 'colorize colourise tint monotone'],
+    ['gamma-correction', 'Gamma Correction', 'adjust', 'sun', 'Lift or deepen the midtones.', 'gamma midtones brightness curve'],
+    ['hue-shift', 'Hue Shift', 'adjust', 'rainbow', 'Rotate every colour around the wheel.', 'hue shift rotate colours'],
+    ['solarize-image', 'Solarize', 'adjust', 'sun-medium', 'The darkroom effect that flips the highlights.', 'solarize solarise darkroom'],
+    ['image-pixelate', 'Pixelate', 'adjust', 'grid-3x3', 'Big square pixels over the whole image.', 'pixelate mosaic blocks censor'],
+    ['image-flip', 'Flip Image', 'adjust', 'flip-horizontal-2', 'Mirror left to right or top to bottom.', 'flip mirror horizontal vertical'],
+
+    // Generators
+    ['background-generator', 'Background Generator', 'generate', 'wallpaper', 'Gradient and blob wallpapers at any size.', 'background wallpaper gradient generator'],
+    ['mesh-gradient-generator', 'Mesh Gradient', 'generate', 'blend', 'Soft, flowing multi-colour gradients.', 'mesh gradient aurora blur generator'],
+    ['pattern-generator', 'Pattern Generator', 'generate', 'shapes', 'Seamless dots, stripes, grids and more.', 'pattern seamless tile generator'],
+    ['noise-texture-generator', 'Noise Texture', 'generate', 'waves', 'Grain, static and cloudy noise textures.', 'noise texture grain perlin generator'],
+    ['css-pattern-generator', 'CSS Pattern Maker', 'generate', 'brackets', 'Pure CSS background patterns to copy.', 'css pattern background code'],
+
+    // Frames & mockups (dedicated pages)
+    ['macos-window-frame', 'Mac Window Frame', 'frames', 'app-window-mac', 'A Mac-style window around any screenshot.', 'mac macos window traffic lights screenshot'],
+    ['windows-window-frame', 'Windows-Style Frame', 'frames', 'monitor', 'A Windows-style title bar around a screenshot.', 'windows window title bar screenshot'],
+    ['browser-mockup', 'Browser Mockup', 'frames', 'globe', 'Put a screenshot in a browser window with an address bar.', 'browser mockup url address bar website'],
+    ['phone-mockup', 'Phone Mockup', 'frames', 'smartphone', 'Show a screenshot on a phone.', 'phone mobile mockup iphone android'],
+    ['laptop-mockup', 'Laptop Mockup', 'frames', 'laptop', 'Show a screenshot on a laptop screen.', 'laptop macbook mockup notebook'],
+
+    // Compose
+    ['screenshot-stitch-horizontal', 'Side-by-Side Stitcher', 'compose', 'columns-3', 'Join screenshots left to right, with overlap removed.', 'stitch horizontal side by side panorama'],
+
+    // Icons & web
+    ['text-favicon', 'Text Favicon', 'web', 'letter-text', 'Make a favicon from letters or an emoji.', 'favicon text letter emoji icon'],
+    ['color-extractor', 'Colour Picker', 'web', 'pipette', 'Pick exact colours from any point of an image.', 'color picker eyedropper hex rgb extract'],
+
+    // Cutouts
+    ['remove-white-background', 'Remove White Background', 'cutout', 'eraser', 'Make white areas transparent, cleanly.', 'remove white background transparent logo'],
+
+    // Text
+    ['add-caption', 'Add Caption', 'text', 'captions', 'A clean caption above, below or on the image.', 'caption text title subtitle'],
+
+    // Inspect
+    ['image-dimensions', 'Image Dimensions', 'privacy', 'ruler', 'Width, height, ratio and size for any number of images.', 'dimensions size width height resolution ratio'],
+    ['image-viewer', 'Image Viewer', 'privacy', 'scan-eye', 'Look closely: zoom, pan, pixel grid and colour readout.', 'viewer zoom inspect pixel'],
+
+    // Effects
+    ['color-blindness-simulator', 'Colour Vision Grid', 'effects', 'eye', 'See an image through eight types of colour vision at once.', 'color blindness simulator protanopia deuteranopia tritanopia grid'],
+
+    // Edit
+    ['webcam-photo', 'Webcam Photo', 'edit', 'webcam', 'Take a photo with your camera, with timer and filters.', 'webcam camera selfie photo capture'],
   ];
 
   PW.REGISTRY = T.map(([id, name, cat, icon, blurb, keywords]) => ({ id, name, cat, icon, blurb, keywords }));

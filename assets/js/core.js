@@ -107,12 +107,16 @@
     gifuct: ['vendor/gifuct/gifuct.min.js', () => global.gifuct],
     exifr: ['vendor/exifr/exifr.min.js', () => global.exifr],
     pdflib: ['vendor/pdf-lib/pdf-lib.min.js', () => global.PDFLib],
+    // pdf.js runs its worker code on the main thread (works over file:// and offline).
+    pdfjs: [['vendor/pdfjs/pdf.min.js', 'vendor/pdfjs/pdf.worker.min.js'], () => global.pdfjsLib && global.pdfjsWorker && global.pdfjsLib],
   };
   /** await PW.lib('fflate') -> the library's global object */
   PW.lib = async function (name) {
     const entry = LIBS[name];
     if (!entry) throw new Error('Unknown library ' + name);
-    if (!entry[1]()) await PW.loadScript(entry[0]);
+    if (!entry[1]()) {
+      for (const src of [].concat(entry[0])) await PW.loadScript(src);
+    }
     return entry[1]();
   };
 

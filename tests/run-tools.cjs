@@ -24,7 +24,7 @@ vc.on('error', (...a) => errors.push('console.error: ' + a.map(String).join(' ')
 
 function mimeOf(name) {
   const e = path.extname(name).slice(1).toLowerCase();
-  return { jpg: 'image/jpeg', jpeg: 'image/jpeg', png: 'image/png', gif: 'image/gif', webp: 'image/webp', svg: 'image/svg+xml', bmp: 'image/bmp' }[e] || 'application/octet-stream';
+  return { jpg: 'image/jpeg', jpeg: 'image/jpeg', png: 'image/png', gif: 'image/gif', webp: 'image/webp', svg: 'image/svg+xml', bmp: 'image/bmp', avif: 'image/avif', pdf: 'application/pdf' }[e] || 'application/octet-stream';
 }
 
 async function main() {
@@ -64,7 +64,7 @@ async function main() {
   PW._toBlob = (c, mime, q) => (/png|jpeg/.test(mime) ? nativeToBlob(c, mime, q) : Promise.resolve(null));
 
   // --- samples ---------------------------------------------------------
-  const sampleFiles = fs.readdirSync(sampleDir).filter((f) => /\.(jpe?g|png|gif)$/i.test(f));
+  const sampleFiles = fs.readdirSync(sampleDir).filter((f) => /\.(jpe?g|png|gif|webp|avif|bmp|svg|pdf)$/i.test(f));
   const files = {};
   for (const f of sampleFiles) {
     const buf = fs.readFileSync(path.join(sampleDir, f));
@@ -72,7 +72,7 @@ async function main() {
   }
   const sources = {};
   for (const f of sampleFiles) {
-    if (/\.gif$/i.test(f)) continue;
+    if (/\.(gif|pdf|svg)$/i.test(f)) continue;
     sources[f] = await PW.readImage(files[f]);
   }
   const small = (name, max) => {
