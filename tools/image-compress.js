@@ -47,6 +47,21 @@
       }
       return out;
     },
+    selfTest(t) {
+      const s = t.sources['photo.jpg'];
+      return (async () => {
+        const base = await PW.runProcess(this, s, Object.assign({}, this.defaults), { scale: 1, final: true });
+        const small = await PW.runProcess(this, s, Object.assign({}, this.defaults, { maxDim: 800 }), { scale: 1, final: true });
+        const hi = await PW.encode(base, 'jpeg', { quality: 0.9 }), lo = await PW.encode(base, 'jpeg', { quality: 0.4 });
+        const bytes = await t.blobBytes(lo);
+        return [
+          { name: 'lower quality gives a smaller file', ok: lo.size < hi.size, info: PW.formatBytes(hi.size) + ' -> ' + PW.formatBytes(lo.size) },
+          { name: 'max size 800 fits the long edge', ok: Math.max(small.width, small.height) === 800 },
+          { name: 'keep original size keeps dimensions', ok: base.width === s.width && base.height === s.height },
+          { name: 'output is a real JPEG', ok: bytes[0] === 0xff && bytes[1] === 0xd8 },
+        ];
+      })();
+    },
     caption: (src, out, opts) => src.name + ' · ' + (opts.maxDim && Math.max(src.width, src.height) > opts.maxDim ? 'resized to fit ' + opts.maxDim + ' px' : src.width + ' × ' + src.height),
   }));
 })(window.PW);
