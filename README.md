@@ -2,7 +2,7 @@
 
 _Formerly called Pixelwell. The repository keeps its old name for now._
 
-101 image tools and 10 PDF tools that run entirely in your browser. Compress, convert, resize, crop, edit, add effects, make mockups, favicons and GIFs, merge, split, compress and number PDFs, turn PDFs into images or text, generate backgrounds and patterns, remove backgrounds, read or strip metadata, and more. Nothing is uploaded: every image and PDF stays on your device, and the site works offline.
+101 image tools and 20 PDF tools that run entirely in your browser. Compress, convert, resize, crop, edit, add effects, make mockups, favicons and GIFs, merge, split, compress, crop, resize and number PDFs, turn PDFs into images or text and text into PDFs, generate backgrounds and patterns, remove backgrounds, read or strip metadata, and more. Nothing is uploaded: every image and PDF stays on your device, and the site works offline.
 
 - Plain HTML, CSS and JavaScript. No build step, no server code, no tracking, no network requests.
 - Every library is bundled in `vendor/` with its licence.
@@ -33,7 +33,7 @@ Links use the `#/t/<tool-id>` form, so no server rewrites are needed.
 | Group | Tools |
 |---|---|
 | Optimize and batch | Image Compressor, Image Converter, Image Resizer, Batch Processor, Images to PDF, GIF Maker, GIF Frame Extractor, Image to Base64, Image Optimizer, Batch Resize, Batch Convert, Batch Compress, Batch Rotate, Batch Crop to Ratio, Rotate Flip and Crop |
-| PDF tools | Merge PDF, Split PDF, Compress PDF, Rotate PDF Pages, Delete PDF Pages, Reorder PDF Pages, Extract PDF Pages, Add Page Numbers, Watermark PDF, PDF to Text |
+| PDF tools | Merge PDF, Split PDF, Compress PDF, Rotate PDF Pages, Delete PDF Pages, Reorder PDF Pages, Extract PDF Pages, Add Page Numbers, Watermark PDF, PDF to Text, Header and Footer, Remove PDF Metadata, Crop PDF, Add PDF Margins, Resize PDF Pages, N-up PDF, Interleave PDFs, Delete Blank Pages, Flatten PDF, Text to PDF |
 | Formats and PDF | JPG to PNG, PNG to JPG, JPG to WebP, PNG to WebP, WebP to JPG, WebP to PNG, AVIF to JPG, AVIF to PNG, BMP to PNG, GIF to PNG, SVG to PNG, PDF to Images, Extract Images from PDF |
 | Edit and adjust | Photo Editor, Image Cropper, Rotate and Flip, Blur Image, Sharpen Image, Vignette, Film Grain, Webcam Photo |
 | Quick adjustments | Grayscale, Sepia, Invert Colours, Posterize, Threshold, Emboss, Colorize, Gamma Correction, Hue Shift, Solarize, Pixelate, Flip Image |
@@ -59,7 +59,7 @@ assets/js/registry.js the list of tools (id, name, group, icon, description)
 assets/js/app.js      home page, tool pages, search, router
 assets/js/icons.js    Lucide icons used by the site (generated)
 tools/<id>.js         one file per tool
-tools/_pdf-kit.js     shared code for the PDF tools (page grid, previews, text placement)
+tools/_pdf-kit.js     shared code for the PDF tools (page grid, previews, text and page placement)
 vendor/               bundled libraries and fonts, each with its licence
 tests/                headless tests for every tool
 docs/TOOL-GUIDE.md    how to write a tool

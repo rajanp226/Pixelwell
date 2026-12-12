@@ -136,6 +136,7 @@
     ['pdf-interleave', 'Interleave PDFs', 'pdf', 'combine', 'Mix two PDFs page by page, such as scanned fronts and backs.', 'pdf interleave alternate collate fronts backs double sided scan'],
     ['pdf-delete-blank', 'Delete Blank Pages', 'pdf', 'file-x', 'Find empty pages in a PDF and remove them in one go.', 'pdf blank empty pages remove scan clean'],
     ['pdf-flatten', 'Flatten PDF', 'pdf', 'layers', 'Turn filled-in form fields into plain page content so they cannot be changed.', 'pdf flatten form fields fillable lock annotations'],
+    ['text-to-pdf', 'Text to PDF', 'pdf', 'file-type', 'Turn plain text or a .txt file into a tidy PDF with the page size and font you pick.', 'text txt to pdf convert document notes'],
 
     // Quick adjustments
     ['grayscale-image', 'Grayscale', 'adjust', 'droplet', 'Turn colour into black and white, your way.', 'grayscale greyscale black white monochrome'],
