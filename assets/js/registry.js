@@ -133,6 +133,8 @@
     ['pdf-margins', 'Add PDF Margins', 'pdf', 'square-dashed', 'Add white space around PDF pages for binding, notes or printing.', 'pdf margins padding white space binding gutter'],
     ['pdf-resize', 'Resize PDF Pages', 'pdf', 'scaling', 'Change PDF pages to A4, Letter or another size and fit the content.', 'pdf resize page size a4 letter scale fit'],
     ['pdf-n-up', 'N-up PDF', 'pdf', 'layout-grid', 'Put 2, 4, 6, 8 or 9 PDF pages on each sheet to save paper.', 'pdf n-up pages per sheet 2-up 4-up handout print'],
+    ['pdf-interleave', 'Interleave PDFs', 'pdf', 'combine', 'Mix two PDFs page by page, such as scanned fronts and backs.', 'pdf interleave alternate collate fronts backs double sided scan'],
+    ['pdf-delete-blank', 'Delete Blank Pages', 'pdf', 'file-x', 'Find empty pages in a PDF and remove them in one go.', 'pdf blank empty pages remove scan clean'],
 
     // Quick adjustments
     ['grayscale-image', 'Grayscale', 'adjust', 'droplet', 'Turn colour into black and white, your way.', 'grayscale greyscale black white monochrome'],
