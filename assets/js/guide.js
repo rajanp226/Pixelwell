@@ -161,6 +161,10 @@
     'pdf-page-counter': 'Drop one PDF or many. Each file\'s page count shows with the total; save the list as a CSV or copy it.',
     'pdf-page-sizes': 'Drop a PDF to see each page\'s size and paper name; pick mm, inches, points or pixels and save the list as a CSV.',
     'pdf-version': 'Drop a PDF to see its version, the app that made it, any PDF/A or PDF/X mark and how it is stored; download the report as text.',
+    'pdf-fonts': 'Drop a PDF to see each font, its type, whether it is embedded and which pages use it; download the list as a CSV.',
+    'pdf-structure': 'Drop a PDF to see its pages, bookmarks, form fields, notes and a count of every kind of object; download the outline as JSON.',
+    'pdf-colour-space': 'Drop a PDF to see which pages use RGB, CMYK, grey or spot colour, check the pictures and output intent, and get a print verdict.',
+    'pdf-size-analyzer': 'Drop a PDF to see how much of its size is pictures, fonts and page content, the biggest items and tips to shrink it.',
     'word-to-pdf': 'Drop a .docx file, check the preview, pick paper, font and margins, then download. Older .doc files need saving as .docx first.',
     // Generators
     'background-generator': 'Pick colours and a style, set the size, then download.',

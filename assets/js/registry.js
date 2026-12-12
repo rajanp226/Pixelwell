@@ -167,6 +167,10 @@
     ['pdf-page-counter', 'PDF Page Counter', 'pdf', 'files', 'Count the pages in one PDF or a whole pile, with the total.', 'page count counter how many pages total batch files print quote'],
     ['pdf-page-sizes', 'PDF Page Sizes', 'pdf', 'ruler', 'See the width, height and paper size of every page, with odd sizes grouped.', 'page size dimensions width height a4 letter paper analyzer measure'],
     ['pdf-version', 'PDF Version', 'pdf', 'file-code-2', 'See which PDF version a file is, what made it and whether any reader can open it.', 'pdf version 1.4 1.7 2.0 pdf/a pdf/x producer creator compatibility linearized'],
+    ['pdf-fonts', 'PDF Fonts', 'pdf', 'type', 'List every font in a PDF and see which ones are built into the file.', 'pdf fonts embedded subset missing typeface print check font list'],
+    ['pdf-structure', 'PDF Structure', 'pdf', 'layers', 'See how a PDF is built: pages, bookmarks, fields, notes and objects.', 'pdf structure objects tree outline bookmarks annotations tags json'],
+    ['pdf-colour-space', 'PDF Colour Space', 'pdf', 'droplets', 'Check a PDF for print: RGB or CMYK colour, pictures and output intent.', 'pdf color colour space cmyk rgb print ready preflight spot output intent'],
+    ['pdf-size-analyzer', 'PDF Size Analyzer', 'pdf', 'file-box', 'See what makes a PDF big: pictures, fonts or pages, with tips to shrink it.', 'pdf size analyzer file size why big heavy images fonts reduce'],
     ['word-to-pdf', 'Word to PDF', 'pdf', 'file-type', 'Turn a Word .docx file into a clean PDF with real text, right in your browser.', 'word docx doc to pdf convert document microsoft office'],
 
     // Quick adjustments
