@@ -160,6 +160,7 @@
     ['pdf-to-jpg', 'PDF to JPG', 'pdf', 'file-image', 'Save PDF pages as JPG pictures, at the sharpness you pick.', 'pdf to jpg jpeg image picture convert pages photo'],
     ['pdf-to-png', 'PDF to PNG', 'pdf', 'image', 'Save PDF pages as crisp PNG pictures, with a see-through background if you like.', 'pdf to png image picture convert pages lossless transparent'],
     ['pdf-to-webp', 'PDF to WebP', 'pdf', 'images', 'Save PDF pages as small WebP pictures for the web.', 'pdf to webp image picture convert pages web small'],
+    ['pdf-viewer', 'PDF Viewer', 'pdf', 'book-open', 'Read a PDF in your browser, with zoom, search and bookmarks.', 'pdf viewer reader open read view zoom search find bookmarks'],
 
     // Quick adjustments
     ['grayscale-image', 'Grayscale', 'adjust', 'droplet', 'Turn colour into black and white, your way.', 'grayscale greyscale black white monochrome'],
