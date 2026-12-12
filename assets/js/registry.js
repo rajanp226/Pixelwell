@@ -163,6 +163,7 @@
     ['pdf-viewer', 'PDF Viewer', 'pdf', 'book-open', 'Read a PDF in your browser, with zoom, search and bookmarks.', 'pdf viewer reader open read view zoom search find bookmarks'],
     ['pdf-organize', 'Organize PDF', 'pdf', 'layout-grid', 'Reorder, turn, remove, duplicate and add pages in one place.', 'organize organizer arrange pages manage sort insert blank duplicate rotate delete combine'],
     ['pdf-add-date', 'Add Date to PDF', 'pdf', 'calendar', 'Stamp today\'s date, or any date, on PDF pages, as text or a boxed stamp.', 'date stamp received signed time day timestamp'],
+    ['pdf-screenshot', 'PDF Screenshot', 'pdf', 'camera', 'Save a sharp picture of a page, or of just the part you mark.', 'screenshot snapshot capture snip crop area picture high resolution page image'],
 
     // Quick adjustments
     ['grayscale-image', 'Grayscale', 'adjust', 'droplet', 'Turn colour into black and white, your way.', 'grayscale greyscale black white monochrome'],

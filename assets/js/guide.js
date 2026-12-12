@@ -157,6 +157,7 @@
     'pdf-viewer': 'Drop a PDF and scroll. Zoom from the bar, type a page number to jump, and search or use bookmarks on the right.',
     'pdf-organize': 'Drop a PDF, click a page, then duplicate it, add a blank page or another PDF; drag, turn or remove pages, then download.',
     'pdf-add-date': 'Drop a PDF, pick today or type a date, choose a style and a corner, add a word like Received if you want, then download.',
+    'pdf-screenshot': 'Drop a PDF, click a page, drag a box around the part you want (or take the whole page), pick 150 to 600 DPI, then download or copy.',
     // Generators
     'background-generator': 'Pick colours and a style, set the size, then download.',
     'mesh-gradient-generator': 'Pick a palette, adjust blend and softness, set the size, then download.',
