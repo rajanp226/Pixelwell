@@ -56,7 +56,8 @@ assets/css/style.css  the design system (light theme)
 assets/js/core.js     helpers: DOM, image reading and encoding, pixel operations, ZIP, storage
 assets/js/ui.js       UI kit: dropzone, settings panel, preview stage, export bar, crop box, simple-tool runner
 assets/js/registry.js the list of tools (id, name, group, icon, description)
-assets/js/app.js      home page, tool pages, search, router
+assets/js/app.js      home page, tool pages, About page and tool guide, search, router
+assets/js/guide.js    one line on how to use each tool, for the About page
 assets/js/icons.js    Lucide icons used by the site (generated)
 tools/<id>.js         one file per tool
 tools/_pdf-kit.js     shared code for the PDF tools (page grid, previews, text and page placement)
@@ -71,7 +72,8 @@ run.bat, scripts/     local servers and the icon build script
 
 1. Add a line to `assets/js/registry.js` with the id, name, group, Lucide icon name and a one-line description.
 2. Create `tools/<id>.js`. Most tools are a few dozen lines with `PW.simpleTool`; see `docs/TOOL-GUIDE.md` and the reference tools `tools/vignette.js` and `tools/image-crop.js`.
-3. If you used new icons, rebuild the icon file: `npm i lucide-static` somewhere, then `node scripts/build-icons.mjs <path to lucide-static/icons>`.
+3. Add a one-line "how to use" to `assets/js/guide.js`, so the tool shows up properly in the tool guide on the About page.
+4. If you used new icons, rebuild the icon file: `npm i lucide-static` somewhere, then `node scripts/build-icons.mjs <path to lucide-static/icons>`.
 
 ## Tests
 

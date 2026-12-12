@@ -474,6 +474,46 @@ textarea.input { resize: vertical; line-height: 1.45; }
 .credit-list li span { font-size: 13px; color: var(--muted); }
 .credit-list a { font-size: 12px; color: var(--pine-ink); white-space: nowrap; }
 .noscript { text-align: center; padding: 40px; }
+.ab-lede { font-size: 18.5px; color: var(--ink-2); max-width: 46em; margin: 14px 0 0; line-height: 1.55; }
+.ab-pills { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; padding: 0; margin: 18px 0 0; }
+.ab-pills li { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px; background: var(--pine-soft); color: var(--pine-ink); font-weight: 600; font-size: 13.5px; }
+.ab-top { margin-top: 36px; }
+.ab-h2 { font-family: var(--display); font-weight: 520; color: var(--ink); font-size: 24px; margin: 40px 0 12px; letter-spacing: -.01em; }
+.ab-top .ab-h2 { margin-top: 28px; }
+.prose h3 { font-size: 17px; color: var(--ink); margin: 22px 0 8px; }
+.ab-steps { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+.ab-steps.boxed .ab-step { border: 1px solid var(--line); background: var(--surface); border-radius: var(--r-lg); padding: 14px 16px; }
+.ab-step { display: flex; gap: 12px; align-items: flex-start; }
+.ab-step p { margin: 2px 0 0; font-size: 15px; color: var(--muted); }
+.ab-num { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; flex: none; background: var(--ink); color: var(--paper); font-size: 13px; font-weight: 700; }
+.ab-note { font-size: 13.5px; color: var(--muted); margin: 10px 2px 0; }
+.ab-table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); }
+.ab-table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+.ab-table th, .ab-table td { text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.ab-table tr:last-child td { border-bottom: 0; }
+.ab-table th { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--faint); font-weight: 600; }
+.ab-table td:nth-child(3) { color: var(--muted); }
+.ab-jump { border: 0; background: none; padding: 0; font: inherit; font-weight: 600; color: var(--ink); cursor: pointer; text-align: left; }
+.ab-jump:hover, .ab-pop a:hover, .ab-recipes a:hover { text-decoration: underline; }
+.ab-pop a, .ab-recipes a { color: var(--pine-ink); text-decoration: none; }
+.ab-recipes { margin: 0; padding-left: 20px; display: grid; gap: 8px; font-size: 15.5px; color: var(--ink-2); max-width: 52em; }
+.ab-guide-head p { margin: -4px 0 12px; color: var(--muted); }
+.ab-filter { width: 100%; max-width: 520px; margin-bottom: 8px; }
+.ab-group { margin: 28px 0 8px; scroll-margin-top: 80px; }
+.ab-group .cat-head h3 { font-family: var(--display); font-weight: 520; font-size: 21px; margin: 0; }
+.ab-tools { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 10px; }
+.ab-tools li { border: 1px solid var(--line); background: var(--surface); border-radius: 14px; padding: 12px 14px; }
+.ab-tool-name { display: inline-flex; align-items: center; gap: 8px; font-weight: 650; color: var(--ink); text-decoration: none; }
+.ab-tool-name:hover { color: var(--t-ink); }
+.ab-ico { width: 28px; height: 28px; border-radius: 8px; display: grid; place-items: center; background: var(--t-soft); color: var(--t-ink); flex: none; }
+.ab-what { margin: 6px 0 0; font-size: 14px; color: var(--ink-2); }
+.ab-how { margin: 4px 0 0; font-size: 13.5px; color: var(--muted); }
+.ab-how b { color: var(--ink-2); font-weight: 600; }
+.ab-empty { color: var(--muted); padding: 12px 2px; }
+.ab-bottom { margin-top: 24px; }
+.ab-faq details { border-bottom: 1px solid var(--line); padding: 10px 0; }
+.ab-faq summary { cursor: pointer; font-weight: 600; color: var(--ink); font-size: 16px; }
+.ab-faq details p { margin: 8px 0 2px; font-size: 15.5px; }
 
 /* --------------------------------------------------------------------------
    Responsive

@@ -207,8 +207,14 @@
   function renderAbout() {
     document.title = 'About · Pocketnimbus';
     const m = PW.clear(main());
+    const R = PW.REGISTRY, cats = PW.CATEGORIES.filter((c) => R.some((t) => t.cat === c.id));
+    const inCat = (id) => R.filter((t) => t.cat === id);
+    const nPdf = R.filter((t) => t.cat === 'pdf').length, nImg = R.length - nPdf;
+    const link = (id, text) => { const t = PW.toolMeta(id); return t ? h('a', { href: '#/t/' + id }, text || t.name) : h('span', null, text || id); };
+    const jump = (id) => { const el = document.getElementById('guide-' + id); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
     const libs = [
-      ['pdf-lib', 'MIT', 'Writes PDFs for Images to PDF', 'vendor/pdf-lib/LICENSE.md'],
+      ['pdf.js', 'Apache-2.0', 'Shows PDF pages and reads their text', 'vendor/pdfjs/LICENSE'],
+      ['pdf-lib', 'MIT', 'Reads, changes and writes PDFs', 'vendor/pdf-lib/LICENSE.md'],
       ['fflate', 'MIT', 'Builds ZIP downloads', 'vendor/fflate/LICENSE'],
       ['gifenc', 'MIT', 'Encodes animated GIFs', 'vendor/gifenc/LICENSE.md'],
       ['gifuct-js', 'MIT', 'Decodes GIF frames', 'vendor/gifuct/LICENSE'],
@@ -216,18 +222,94 @@
       ['Lucide icons', 'ISC', 'Interface icons', 'vendor/LICENSE-lucide.txt'],
       ['Fraunces, Instrument Sans, JetBrains Mono, Anton, Caveat', 'SIL OFL 1.1', 'Typefaces', 'vendor/fonts/'],
     ];
+    const step = (n, title, text) => h('li', { class: 'ab-step' }, h('span', { class: 'ab-num mono' }, String(n)), h('div', null, h('b', null, title), h('p', null, text)));
+    const faq = [
+      ['Do my files get uploaded anywhere?', 'No. Every tool works inside this browser tab. Files are read from your device, changed in memory and saved to your downloads. There is no server that receives them.'],
+      ['Is it free? Do I need an account?', 'Yes, it is free, and no. There are no accounts, no sign-ups, no watermarks and no daily limits. The only limit is your device\'s memory.'],
+      ['Does it work on a phone?', 'Yes. Every tool works in a modern mobile browser. Very large files and long batches go faster on a computer.'],
+      ['Can I use it without internet?', 'Once a tool has opened, it keeps working without a connection, because all the work happens on your device.'],
+      ['Can it open locked PDFs?', 'Unlock PDF and Change PDF Password open a PDF when you know its password. Nothing here guesses or breaks passwords.'],
+      ['Which browsers work best?', 'Recent Chrome, Edge, Firefox and Safari. AVIF saving appears only in browsers that can make AVIF files.'],
+    ];
+
+    // Tool guide with a filter
+    const filter = h('input', { type: 'search', class: 'input ab-filter', placeholder: 'Filter the guide, for example "compress" or "password"', 'aria-label': 'Filter the tool guide' });
+    const guideEl = h('div', { class: 'ab-guide' });
+    const emptyEl = h('p', { class: 'ab-empty', hidden: true }, 'No tool matches that. Try another word.');
+    function drawGuide() {
+      const q = filter.value.trim().toLowerCase();
+      const hit = (t) => !q || (t.name + ' ' + t.blurb + ' ' + (t.keywords || '') + ' ' + PW.guideFor(t)).toLowerCase().includes(q);
+      PW.clear(guideEl); let shown = 0;
+      cats.forEach((c) => {
+        const list = inCat(c.id).filter(hit);
+        if (!list.length) return;
+        shown += list.length;
+        guideEl.appendChild(h('section', { class: 'ab-group tint-' + c.tint, id: 'guide-' + c.id },
+          h('div', { class: 'cat-head' }, h('span', { class: 'cat-badge' }, PW.icon(c.icon, 20)), h('div', null, h('h3', null, c.name), h('p', null, c.blurb)), h('span', { class: 'cat-count mono' }, list.length + (list.length === 1 ? ' tool' : ' tools'))),
+          h('ul', { class: 'ab-tools' }, list.map((t) => h('li', null,
+            h('a', { class: 'ab-tool-name', href: '#/t/' + t.id }, h('span', { class: 'ab-ico' }, PW.icon(t.icon, 17)), t.name),
+            h('p', { class: 'ab-what' }, t.blurb),
+            h('p', { class: 'ab-how' }, h('b', null, 'How: '), PW.guideFor(t)))))));
+      });
+      emptyEl.hidden = shown > 0;
+    }
+    filter.addEventListener('input', PW.debounce(drawGuide, 120));
+    drawGuide();
+
     m.appendChild(h('section', { class: 'about' },
-      h('p', { class: 'eyebrow' }, h('span', { class: 'dot' }), 'About'),
-      h('h1', { class: 'hero-title small' }, 'A quiet workshop ', h('em', null, 'for images.')),
-      h('div', { class: 'about-grid' },
+      h('p', { class: 'eyebrow' }, h('span', { class: 'dot' }), 'About Pocketnimbus'),
+      h('h1', { class: 'hero-title small' }, 'Every tool, ', h('em', null, 'explained.')),
+      h('p', { class: 'ab-lede' }, 'Pocketnimbus is ' + R.length + ' free tools: ' + nImg + ' for images and ' + nPdf + ' for PDFs. They all run inside your web browser, so your files never leave your device. Below is what each tool does and how to use it.'),
+      h('ul', { class: 'ab-pills' }, ['Free to use', 'Nothing is uploaded', 'No sign-up', 'No watermarks', 'Works offline once open'].map((x) => h('li', null, PW.icon('check', 15), x))),
+
+      h('div', { class: 'about-grid ab-top' },
         h('div', { class: 'prose' },
-          h('p', null, 'Pocketnimbus is a collection of ' + PW.REGISTRY.length + ' image and PDF tools that run entirely inside your web browser. When you open a file, it is read from your disk into this page’s memory, processed with your own device’s CPU, and saved back to your downloads. No part of it is sent anywhere.'),
-          h('p', null, 'Because there is no server doing the work, there are no accounts, no queues, no watermarks and no limits beyond your device’s memory. Once the page has loaded, it keeps working offline.'),
+          h('h2', null, 'Your files stay in this browser'),
+          h('p', null, 'When you open a file, it is read from your disk into this page\'s memory, changed by your own device and saved back to your downloads. No part of it is sent anywhere, so there are no queues, no accounts and no limits beyond your device\'s memory.'),
+          h('h3', null, 'Check it yourself'),
+          h('ol', { class: 'ab-steps' },
+            step(1, 'Open your browser\'s developer tools', 'Press F12, or right-click and choose Inspect, then open the Network tab.'),
+            step(2, 'Use any tool', 'Drop a file and download the result. No request carries your file.'),
+            step(3, 'Go offline', 'Turn off Wi-Fi after a tool has opened. It keeps working, because the work happens on your device.'))),
+        h('div', null,
+          h('h2', { class: 'ab-h2' }, 'How every tool works'),
+          h('ol', { class: 'ab-steps boxed' },
+            step(1, 'Pick a tool', 'Search on the home page, or press Ctrl K (Cmd K on a Mac) anywhere to jump to one.'),
+            step(2, 'Add your files', 'Drag them in, choose them, or paste an image straight from the clipboard.'),
+            step(3, 'Adjust and download', 'Change the settings while the preview updates, then download. Many files come back as one ZIP.')),
+          h('p', { class: 'ab-note' }, 'Settings you change are remembered in this browser only.'))),
+
+      h('h2', { class: 'ab-h2' }, 'All ' + cats.length + ' groups at a glance'),
+      h('div', { class: 'ab-table-wrap' }, h('table', { class: 'ab-table' },
+        h('thead', null, h('tr', null, h('th', null, 'Group'), h('th', null, 'Tools'), h('th', null, 'What it is for'), h('th', null, 'Popular'))),
+        h('tbody', null, cats.map((c) => h('tr', null,
+          h('td', null, h('button', { type: 'button', class: 'ab-jump', onClick: () => jump(c.id) }, c.name)),
+          h('td', { class: 'mono' }, String(inCat(c.id).length)),
+          h('td', null, c.blurb),
+          h('td', { class: 'ab-pop' }, inCat(c.id).slice(0, 3).map((t, k) => [k ? ', ' : '', link(t.id)]))))))),
+
+      h('h2', { class: 'ab-h2' }, 'Quick recipes'),
+      h('ul', { class: 'ab-recipes' },
+        h('li', null, h('b', null, 'Send a big scan by email: '), link('pdf-merge'), ' the pages, then ', link('pdf-compress'), ' to make it smaller, and ', link('pdf-protect'), ' if it is private.'),
+        h('li', null, h('b', null, 'Get photos ready for a website: '), link('batch-resize'), ' them, then ', link('batch-convert'), ' to WebP, and ', link('remove-metadata'), ' to drop the location.'),
+        h('li', null, h('b', null, 'Share a screenshot that looks good: '), link('screenshot-studio'), ' for a background and shadow, ', link('blur-redact'), ' for anything private.'),
+        h('li', null, h('b', null, 'Sign and return a form: '), link('pdf-sign'), ' to add your signature, then ', link('pdf-flatten'), ' so the answers stay fixed.'),
+        h('li', null, h('b', null, 'Give a talk from a PDF: '), link('pdf-annotate'), ' to mark it up, then ', link('pdf-presentation'), ' to show it full screen with a timer.')),
+
+      h('div', { class: 'ab-guide-head' },
+        h('h2', { class: 'ab-h2', id: 'tool-guide' }, 'Tool guide'),
+        h('p', null, 'Every tool, with what it does and how to use it, by group.')),
+      filter, guideEl, emptyEl,
+
+      h('div', { class: 'about-grid ab-bottom' },
+        h('div', { class: 'prose' },
+          h('h2', null, 'Questions'),
+          h('div', { class: 'ab-faq' }, faq.map(([q, a]) => h('details', null, h('summary', null, q), h('p', null, a)))),
           h('h2', null, 'Good to know'),
           h('ul', null,
-            h('li', null, 'AVIF export appears only in browsers that can encode it.'),
-            h('li', null, 'Very large images are previewed at a lighter size while you edit, then exported at full resolution.'),
-            h('li', null, 'Settings you change are remembered in this browser only.'))),
+            h('li', null, 'Very large images are previewed at a lighter size while you edit, then saved at full resolution.'),
+            h('li', null, 'PDF tools keep the real text of your pages, except Redact PDF, which turns pages into pictures on purpose so nothing hidden is left.'),
+            h('li', null, 'Password limits on printing or copying are respected by most PDF apps, but not all of them.'))),
         h('div', { class: 'credits' },
           h('h2', null, 'Open-source credits'),
           h('ul', { class: 'credit-list' }, libs.map(([n, l, d, p]) => h('li', null, h('div', null, h('b', null, n), h('span', null, d)), h('a', { href: p, class: 'mono' }, l))))))));
