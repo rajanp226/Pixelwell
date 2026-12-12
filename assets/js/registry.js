@@ -140,6 +140,8 @@
     ['pdf-reverse', 'Reverse PDF', 'pdf', 'arrow-down-up', 'Put the pages in the opposite order, last page first.', 'reverse flip order backwards pages scan'],
     ['pdf-odd-even', 'Odd or Even Pages', 'pdf', 'list-ordered', 'Keep only the odd or only the even pages, for printing two-sided by hand.', 'odd even pages duplex print double sided'],
     ['pdf-duplicate-pages', 'Duplicate PDF Pages', 'pdf', 'copy', 'Repeat pages: each one twice in a row, or the whole set again.', 'duplicate repeat copy pages twice'],
+    ['pdf-bates', 'Bates Numbering', 'pdf', 'hash', 'Stamp a running label like CASE-000123 on every page.', 'bates numbering legal label stamp sequence discovery'],
+    ['pdf-word-count', 'PDF Word Counter', 'pdf', 'whole-word', 'Count the words, characters and lines in a PDF, page by page.', 'word count counter characters statistics length reading time'],
 
     // Quick adjustments
     ['grayscale-image', 'Grayscale', 'adjust', 'droplet', 'Turn colour into black and white, your way.', 'grayscale greyscale black white monochrome'],
