@@ -59,21 +59,6 @@
    * ------------------------------------------------------------------ */
   let homeState = { q: '', cat: 'all' };
 
-  function heroArt() {
-    const src = PW.sampleImage(720, 480);
-    const url = src.canvas.toDataURL('image/jpeg', 0.86);
-    const photo = (cls, extra) => h('div', { class: 'ha-photo ' + cls, style: { backgroundImage: 'url(' + url + ')' } }, extra || null);
-    return h('div', { class: 'hero-art', 'aria-hidden': 'true' },
-      photo('p3'), photo('p2'),
-      h('div', { class: 'ha-main' },
-        photo('p1'),
-        h('div', { class: 'ha-fx', style: { backgroundImage: 'url(' + url + ')' } }),
-        h('span', { class: 'ha-scan' })),
-      h('span', { class: 'ha-chip c1' }, PW.icon('file-down', 14), h('b', null, '−72%'), ' 2.4 MB → 680 KB'),
-      h('span', { class: 'ha-chip c2' }, PW.icon('scaling', 14), '1080 × 1080'),
-      h('span', { class: 'ha-chip c3' }, PW.icon('repeat-2', 14), 'PNG → WebP'));
-  }
-
   function renderHome() {
     document.title = 'Pocketnimbus · Free image and PDF tools that never upload your files';
     const m = PW.clear(main());
@@ -82,13 +67,38 @@
     const results = h('div', { class: 'home-results' });
     const chips = h('nav', { class: 'cat-chips', 'aria-label': 'Categories' });
 
-    const hero = h('section', { class: 'hero' },
+    const nPdf = PW.REGISTRY.filter((t) => t.cat === 'pdf').length;
+    const water = h('canvas', { class: 'nb-water', 'aria-hidden': 'true' });
+    const title = h('h1', { class: 'hero-title' }, 'Every file chore, ', h('em', null, 'handled'), ' in your browser.');
+    const statNum = (n) => { const b = h('b', null, '0'); b.dataset.n = n; return b; };
+    const popular = ['image-compress', 'remove-background', 'image-resize', 'pdf-merge', 'pdf-compress', 'pdf-to-jpg']
+      .map(PW.toolMeta).filter(Boolean);
+    const tiles = h('div', { class: 'nb-tiles' }, PW.CATEGORIES.map((c, i) => {
+      const n = PW.REGISTRY.filter((t) => t.cat === c.id).length;
+      const b = h('button', { type: 'button', class: 'nb-tile nb-in tint-' + c.tint, style: { '--d': (i * 45) + 'ms' } },
+        h('span', { class: 'ti' }, PW.icon(c.icon, 20)), h('b', null, c.name), h('small', null, n + (n === 1 ? ' tool' : ' tools')));
+      b.addEventListener('click', () => {
+        homeState.cat = c.id; homeState.q = ''; input.value = '';
+        PW.$$('.cat-chip', chips).forEach((x) => x.classList.toggle('on', x.dataset.cat === c.id));
+        draw(true);
+        const bar = PW.$('.cat-bar', m); if (bar && bar.scrollIntoView) bar.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+      return b;
+    }));
+    const hero = h('section', { class: 'hero nb-hero' },
+      water,
       h('div', { class: 'hero-copy' },
         h('p', { class: 'eyebrow' }, h('span', { class: 'dot' }), PW.REGISTRY.length + ' tools · works offline · nothing uploaded'),
-        h('h1', { class: 'hero-title' }, 'Every image chore, ', h('em', null, 'handled'), ' right here in your browser.'),
-        h('p', { class: 'hero-sub' }, 'Compress, convert, retouch, cut out, frame and package images in seconds. Your files never leave this device, so there is nothing to sign up for and nothing to wait on.'),
-        h('label', { class: 'search' }, PW.icon('search', 20), input, h('kbd', null, '/'), count)),
-      heroArt());
+        PW.fx ? PW.fx.words(title) : title,
+        h('p', { class: 'hero-sub' }, 'Compress, convert, retouch and cut out images. Merge, split, sign and convert PDFs. It all runs on this device, so your files never leave it and there is nothing to sign up for.'),
+        h('label', { class: 'search' }, PW.icon('search', 20), input, h('kbd', null, '/'), count),
+        popular.length ? h('div', { class: 'nb-pop' }, h('span', null, 'Popular:'), popular.map((t) => h('a', { href: '#/t/' + t.id }, t.name))) : null,
+        h('div', { class: 'nb-stats' },
+          h('div', { class: 'nb-stat nb-in' }, statNum(PW.REGISTRY.length), h('span', null, 'free tools')),
+          h('div', { class: 'nb-stat nb-in', style: { '--d': '80ms' } }, statNum(PW.REGISTRY.length - nPdf), h('span', null, 'for images')),
+          h('div', { class: 'nb-stat nb-in', style: { '--d': '160ms' } }, statNum(nPdf), h('span', null, 'for PDFs')),
+          h('div', { class: 'nb-stat nb-in', style: { '--d': '240ms' } }, h('b', null, '0'), h('span', null, 'files uploaded')))),
+      tiles);
 
     const cats = [{ id: 'all', short: 'All tools', icon: 'layout-grid' }].concat(PW.CATEGORIES);
     cats.forEach((c) => {
@@ -148,6 +158,11 @@
     m.appendChild(promise);
     draw(false);
     reveal(m);
+    if (PW.fx) {
+      PW.fx.observe(m);
+      PW.$$('[data-n]', hero).forEach((b) => PW.fx.count(b, +b.dataset.n));
+      PW.fx.water(water);
+    } else PW.$$('[data-n]', hero).forEach((b) => { b.textContent = b.dataset.n; });
     app.focusSearch = () => input.focus();
   }
 

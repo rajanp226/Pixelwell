@@ -5,13 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Pocketnimbus · Free image and PDF tools that never upload your files</title>
   <meta name="description" content="Over a hundred free image and PDF tools that run in your browser: compress, convert, resize, crop, remove backgrounds, merge and split PDFs and more. Nothing is uploaded.">
-  <meta name="theme-color" content="#f6f2eb">
+  <meta name="theme-color" content="#f4f6fb">
   <meta property="og:title" content="Pocketnimbus · Free image and PDF tools that never upload your files">
   <meta property="og:description" content="Over a hundred image and PDF tools that run entirely in your browser. Private, offline-ready, no sign-up.">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="vendor/fonts/instrument-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="vendor/fonts/fraunces-latin-full-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/nimbus.css">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -20,11 +21,10 @@
     <div class="head-inner">
       <a class="brand" href="#/" aria-label="Pocketnimbus home">
         <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
-          <rect x="1" y="1" width="30" height="30" rx="9" fill="var(--ink)"/>
-          <rect x="7.5" y="7.5" width="7" height="7" rx="2" fill="var(--paper)"/>
-          <rect x="17.5" y="7.5" width="7" height="7" rx="2" fill="var(--paper)" opacity=".55"/>
-          <rect x="7.5" y="17.5" width="7" height="7" rx="2" fill="var(--paper)" opacity=".55"/>
-          <path d="M21 16.8c2.2 2.6 3.6 4.4 3.6 6a3.6 3.6 0 0 1-7.2 0c0-1.6 1.4-3.4 3.6-6Z" fill="var(--persimmon)"/>
+          <defs><linearGradient id="nbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6d5cff"/><stop offset=".6" stop-color="#2fb4ff"/><stop offset="1" stop-color="#ff6fa3"/></linearGradient></defs>
+          <rect x="1" y="1" width="30" height="30" rx="10" fill="url(#nbg)"/>
+          <path d="M10.2 22.5a4.2 4.2 0 0 1-.4-8.4 6 6 0 0 1 11.5-1.4 4.9 4.9 0 0 1 .9 9.8Z" fill="#fff"/>
+          <circle cx="13.5" cy="17.5" r="1.2" fill="#6d5cff"/><circle cx="18.5" cy="17.5" r="1.2" fill="#6d5cff"/>
         </svg>
         <span class="brand-word">Pocketnimbus</span>
       </a>
@@ -62,6 +62,7 @@
   <script src="assets/js/registry.js"></script>
   <script src="assets/js/ui.js"></script>
   <script src="assets/js/guide.js"></script>
+  <script src="assets/js/fx.js"></script>
   <script src="assets/js/app.js"></script>
 </body>
 </html>
