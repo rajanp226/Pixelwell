@@ -173,6 +173,7 @@
     ['pdf-size-analyzer', 'PDF Size Analyzer', 'pdf', 'file-box', 'See what makes a PDF big: pictures, fonts or pages, with tips to shrink it.', 'pdf size analyzer file size why big heavy images fonts reduce'],
     ['pdf-studio', 'PDF Studio', 'pdf', 'layout-dashboard', 'Open a PDF once, see its pages and facts, then send it to any PDF tool.', 'pdf studio workspace all in one hub dashboard open overview'],
     ['powerpoint-to-pdf', 'PowerPoint to PDF', 'pdf', 'presentation', 'Turn a .pptx slide deck into a PDF, one page per slide.', 'pptx ppt powerpoint slides deck keynote presentation to pdf convert'],
+    ['pdf-editor', 'PDF Editor', 'pdf', 'pen-tool', 'Write on a PDF: add text, a signature, ticks, crosses, white boxes and highlights.', 'pdf editor edit write add text fill form tick check cross whiteout highlight sign type'],
     ['word-to-pdf', 'Word to PDF', 'pdf', 'file-type', 'Turn a Word .docx file into a clean PDF with real text, right in your browser.', 'word docx doc to pdf convert document microsoft office'],
 
     // Quick adjustments

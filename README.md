@@ -2,7 +2,7 @@
 
 _Formerly called Pixelwell. The repository keeps its old name for now._
 
-101 image tools and 50 PDF tools that run entirely in your browser. Compress, convert, resize, crop, edit, add effects, make mockups, favicons and GIFs, merge, split, compress, crop, resize and number PDFs, redact, sign, annotate, compare, lock and unlock, present and make booklets, manage attachments, read, organize, date-stamp and snapshot PDFs, count pages and measure page sizes, turn PDFs into JPG, PNG, WebP, text or web pages and Word, text, Markdown or HTML into PDFs, generate backgrounds and patterns, remove backgrounds, read or strip metadata, and more. Nothing is uploaded: every image and PDF stays on your device, and the site works offline.
+101 image tools and 58 PDF tools that run entirely in your browser. Compress, convert, resize, crop, edit, add effects, make mockups, favicons and GIFs, merge, split, compress, crop, resize and number PDFs, redact, sign, annotate, compare, lock and unlock, present and make booklets, manage attachments, read, organize, date-stamp and snapshot PDFs, count pages and measure page sizes, turn PDFs into JPG, PNG, WebP, text or web pages and Word, PowerPoint, text, Markdown or HTML into PDFs, write on PDFs, check a PDF's version, fonts, structure, colours and what takes up its size, open any PDF in the PDF Studio, generate backgrounds and patterns, remove backgrounds, read or strip metadata, and more. Nothing is uploaded: every image and PDF stays on your device, and the site works offline.
 
 - Plain HTML, CSS and JavaScript. No build step, no server code, no tracking, no network requests.
 - Every library is bundled in `vendor/` with its licence.
@@ -53,16 +53,20 @@ The home page lists every tool with search (press `/`), and `Ctrl+K` (or `Cmd+K`
 ```
 index.html            the page shell
 assets/css/style.css  the design system (light theme)
+assets/css/nimbus.css the animated look: water, ripples, cursor glow, scroll reveals
 assets/js/core.js     helpers: DOM, image reading and encoding, pixel operations, ZIP, storage
 assets/js/ui.js       UI kit: dropzone, settings panel, preview stage, export bar, crop box, simple-tool runner
 assets/js/registry.js the list of tools (id, name, group, icon, description)
 assets/js/app.js      home page, tool pages, About page and tool guide, search, router
+assets/js/fx.js       the animations (water hero, ripples, tilt, counters, scroll reveals)
+assets/js/smartdrop.js the "drop any file" card that suggests the tools that fit
 assets/js/guide.js    one line on how to use each tool, for the About page
 assets/js/icons.js    Lucide icons used by the site (generated)
 tools/<id>.js         one file per tool
 tools/_pdf-kit.js     shared code for the PDF tools (page grid, previews, text and page placement)
 tools/_pdf-crypt.js   PDF password locking and unlocking (RC4 and AES), used by the password tools
 tools/_pdf-pages-out.js  shared code for PDF to JPG, PDF to PNG and PDF to WebP
+tools/_pdf-scan.js    reads a PDF's insides for the Version, Fonts, Structure, Colour Space and Size tools
 vendor/               bundled libraries and fonts, each with its licence
 tests/                headless tests for every tool
 docs/TOOL-GUIDE.md    how to write a tool
