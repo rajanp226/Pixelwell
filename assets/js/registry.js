@@ -161,6 +161,7 @@
     ['pdf-to-png', 'PDF to PNG', 'pdf', 'image', 'Save PDF pages as crisp PNG pictures, with a see-through background if you like.', 'pdf to png image picture convert pages lossless transparent'],
     ['pdf-to-webp', 'PDF to WebP', 'pdf', 'images', 'Save PDF pages as small WebP pictures for the web.', 'pdf to webp image picture convert pages web small'],
     ['pdf-viewer', 'PDF Viewer', 'pdf', 'book-open', 'Read a PDF in your browser, with zoom, search and bookmarks.', 'pdf viewer reader open read view zoom search find bookmarks'],
+    ['pdf-organize', 'Organize PDF', 'pdf', 'layout-grid', 'Reorder, turn, remove, duplicate and add pages in one place.', 'organize organizer arrange pages manage sort insert blank duplicate rotate delete combine'],
 
     // Quick adjustments
     ['grayscale-image', 'Grayscale', 'adjust', 'droplet', 'Turn colour into black and white, your way.', 'grayscale greyscale black white monochrome'],
