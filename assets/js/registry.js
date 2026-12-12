@@ -152,6 +152,7 @@
     ['pdf-restrict', 'Restrict PDF', 'pdf', 'shield', 'Stop printing, copying or changes, while anyone can still open it.', 'restrict permissions no print no copy owner password'],
     ['pdf-change-password', 'Change PDF Password', 'pdf', 'key-round', 'Swap the password of a locked PDF for a new one.', 'change password new password update lock'],
     ['pdf-compare', 'Compare PDFs', 'pdf', 'file-diff', 'See what changed between two versions of a PDF: text, pages and details.', 'compare diff difference versions changes'],
+    ['pdf-annotate', 'Annotate PDF', 'pdf', 'message-square-plus', 'Add notes, highlights, boxes and arrows to pages.', 'annotate comment note highlight markup draw arrow'],
 
     // Quick adjustments
     ['grayscale-image', 'Grayscale', 'adjust', 'droplet', 'Turn colour into black and white, your way.', 'grayscale greyscale black white monochrome'],
