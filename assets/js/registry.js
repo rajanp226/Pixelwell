@@ -156,6 +156,7 @@
     ['html-to-pdf', 'HTML to PDF', 'pdf', 'code', 'Turn HTML into a clean, paged PDF with real text.', 'html web page to pdf convert'],
     ['pdf-to-html', 'PDF to HTML', 'pdf', 'file-code-2', 'Turn the text of a PDF into a simple web page.', 'pdf to html web page convert text'],
     ['pdf-attachments', 'PDF Attachments', 'pdf', 'paperclip', 'See and save the files tucked inside a PDF.', 'attachments embedded files extract portfolio'],
+    ['pdf-presentation', 'PDF Presentation', 'pdf', 'presentation', 'Show a PDF as full-screen slides, with a timer and keyboard controls.', 'presentation slides slideshow present fullscreen'],
 
     // Quick adjustments
     ['grayscale-image', 'Grayscale', 'adjust', 'droplet', 'Turn colour into black and white, your way.', 'grayscale greyscale black white monochrome'],
