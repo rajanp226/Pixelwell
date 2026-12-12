@@ -135,6 +135,7 @@
     ['pdf-n-up', 'N-up PDF', 'pdf', 'layout-grid', 'Put 2, 4, 6, 8 or 9 PDF pages on each sheet to save paper.', 'pdf n-up pages per sheet 2-up 4-up handout print'],
     ['pdf-interleave', 'Interleave PDFs', 'pdf', 'combine', 'Mix two PDFs page by page, such as scanned fronts and backs.', 'pdf interleave alternate collate fronts backs double sided scan'],
     ['pdf-delete-blank', 'Delete Blank Pages', 'pdf', 'file-x', 'Find empty pages in a PDF and remove them in one go.', 'pdf blank empty pages remove scan clean'],
+    ['pdf-flatten', 'Flatten PDF', 'pdf', 'layers', 'Turn filled-in form fields into plain page content so they cannot be changed.', 'pdf flatten form fields fillable lock annotations'],
 
     // Quick adjustments
     ['grayscale-image', 'Grayscale', 'adjust', 'droplet', 'Turn colour into black and white, your way.', 'grayscale greyscale black white monochrome'],
