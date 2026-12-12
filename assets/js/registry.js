@@ -127,6 +127,10 @@
     ['pdf-page-numbers', 'Add Page Numbers', 'pdf', 'hash', 'Number the pages, with the position, style and start you choose.', 'pdf page numbers numbering paginate footer'],
     ['pdf-watermark', 'Watermark PDF', 'pdf', 'stamp', 'Stamp text across pages: angle, opacity, size and tiling.', 'pdf watermark stamp draft confidential text'],
     ['pdf-to-text', 'PDF to Text', 'pdf', 'text', 'Pull out the text of a PDF, page by page, to copy or save.', 'pdf text extract copy txt words'],
+    ['pdf-header-footer', 'Header and Footer', 'pdf', 'panel-top', 'Add a header and footer to PDF pages: titles, dates, file name or page numbers.', 'pdf header footer date title running head text'],
+    ['pdf-remove-metadata', 'Remove PDF Metadata', 'pdf', 'eraser', 'See and remove the title, author, app and dates stored in a PDF.', 'pdf metadata properties author title privacy clean strip'],
+    ['pdf-crop', 'Crop PDF', 'pdf', 'crop', 'Trim the edges of PDF pages by the amount you set, with a live preview.', 'pdf crop trim margins cut edges'],
+    ['pdf-margins', 'Add PDF Margins', 'pdf', 'square-dashed', 'Add white space around PDF pages for binding, notes or printing.', 'pdf margins padding white space binding gutter'],
 
     // Quick adjustments
     ['grayscale-image', 'Grayscale', 'adjust', 'droplet', 'Turn colour into black and white, your way.', 'grayscale greyscale black white monochrome'],
