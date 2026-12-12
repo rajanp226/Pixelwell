@@ -150,6 +150,7 @@
     'html-to-pdf': 'Paste HTML or open an .html file, watch the preview, then download.',
     'pdf-to-html': 'Drop a PDF and choose reflowing text or the original layout, then save the .html.',
     'pdf-to-markdown': 'Drop a PDF, choose the pages, then save the .md file with its headings, paragraphs and lists.',
+    'pdf-to-excel': 'Drop a PDF with tables, choose the pages and one sheet per page or all on one, then save the .xlsx file.',
     'pdf-attachments': 'Drop a PDF to list its files, then save, remove or add some.',
     'pdf-presentation': 'Drop a PDF, press Present, and use the arrow keys; F for full screen.',
     'pdf-to-jpg': 'Drop a PDF, tick the pages you want, pick Screen, Standard or Print sharpness, then download.',

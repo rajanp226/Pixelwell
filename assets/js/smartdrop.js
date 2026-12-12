@@ -7,7 +7,7 @@
   const IMG = ['jpg', 'jpeg', 'png', 'webp', 'gif', 'bmp', 'avif', 'svg', 'ico', 'tif', 'tiff', 'heic', 'heif'];
   const DOCS = { docx: ['word-to-pdf'], html: ['html-to-pdf'], htm: ['html-to-pdf'], md: ['markdown-to-pdf'], markdown: ['markdown-to-pdf'], txt: ['text-to-pdf', 'markdown-to-pdf'], pptx: ['powerpoint-to-pdf'] };
   const DOC_TOOLS = ['powerpoint-to-pdf', 'word-to-pdf', 'html-to-pdf', 'markdown-to-pdf', 'text-to-pdf'];
-  const TOP_PDF = ['pdf-viewer', 'pdf-editor', 'pdf-studio', 'pdf-compress', 'pdf-merge', 'pdf-split', 'pdf-organize', 'pdf-to-jpg', 'pdf-sign', 'pdf-protect', 'pdf-to-text', 'pdf-rotate', 'pdf-watermark', 'pdf-page-numbers'];
+  const TOP_PDF = ['pdf-viewer', 'pdf-editor', 'pdf-studio', 'pdf-compress', 'pdf-merge', 'pdf-split', 'pdf-organize', 'pdf-to-jpg', 'pdf-sign', 'pdf-protect', 'pdf-to-text', 'pdf-to-excel', 'pdf-to-markdown', 'pdf-rotate', 'pdf-watermark', 'pdf-page-numbers'];
   const TOP_IMG = ['image-compress', 'image-resize', 'image-convert', 'remove-background', 'image-crop', 'images-to-pdf', 'image-rotate', 'image-watermark', 'remove-metadata', 'image-to-ico'];
 
   const ext = (f) => ((f.name || '').toLowerCase().match(/\.([a-z0-9]+)$/) || [])[1] || '';
