@@ -85,7 +85,7 @@
         const k = y * W + x, sx = a[k - 1] - a[k + 1], sy = a[k - W] - a[k + W];
         const l = Math.max(-1, Math.min(1, (sx + sy) / 60));
         const o = k * 4, u = x / W;
-        d[o] = 110 + 80 * u + 60 * l; d[o + 1] = 120 + 60 * (1 - u) + 70 * l; d[o + 2] = 255;
+        d[o] = 224 + 25 * l; d[o + 1] = 110 + 50 * u + 60 * l; d[o + 2] = 50 + 60 * u + 40 * l;
         d[o + 3] = Math.min(255, Math.abs(l) * 230 + 10);
       }
       ctx.putImageData(img, 0, 0);
@@ -115,8 +115,10 @@
     });
   }, { passive: true });
 
-  /* click ripples on buttons, cards and chips ---------------------------- */
-  document.addEventListener('pointerdown', (e) => {
+  /* click ripples on buttons, cards and chips. These run on click, not on
+     press, so a drag or a scroll on a phone never grows a ripple. */
+  document.addEventListener('click', (e) => {
+    if (!e.isTrusted || (e.clientX === 0 && e.clientY === 0)) return;
     const el = e.target.closest && e.target.closest('.btn, .tool-card, .cat-chip, .nb-tile, .chip, .seg-btn');
     if (el) {
       const r = el.getBoundingClientRect(), s = Math.max(r.width, r.height) * 2.2;
@@ -126,7 +128,7 @@
       rip.className = 'nb-ripple';
       Object.assign(rip.style, { width: s + 'px', height: s + 'px', left: (e.clientX - r.left - s / 2) + 'px', top: (e.clientY - r.top - s / 2) + 'px' });
       el.appendChild(rip);
-      setTimeout(() => rip.remove(), 750);
+      setTimeout(() => { rip.remove(); if (!el.querySelector('.nb-ripple')) el.classList.remove('nb-ripple-host'); }, 750);
     } else if (!e.target.closest('input, textarea, select, canvas, .stage, .workspace, .dropzone, label')) {
       ['', ' s2'].forEach((c) => { const sp = document.createElement('span'); sp.className = 'nb-splash' + c; sp.style.left = e.clientX + 'px'; sp.style.top = e.clientY + 'px'; document.body.appendChild(sp); setTimeout(() => sp.remove(), 1000); });
     }

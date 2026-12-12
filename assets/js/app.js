@@ -35,7 +35,7 @@
    * ------------------------------------------------------------------ */
   function card(t, i) {
     const cat = PW.category(t.cat);
-    const a = h('a', { class: 'tool-card tint-' + cat.tint, href: '#/t/' + t.id, style: { '--i': i || 0 } },
+    const a = h('a', { class: 'tool-card tint-' + cat.tint, href: '#/t/' + t.id, draggable: 'false', style: { '--i': i || 0 } },
       h('span', { class: 'tc-icon' }, PW.icon(t.icon, 22)),
       h('span', { class: 'tc-body' },
         h('span', { class: 'tc-name' }, t.name),
@@ -85,6 +85,8 @@
       });
       return b;
     }));
+    const smart = PW.smartDrop ? PW.smartDrop.card() : null;
+    PW.handoff = null;
     const hero = h('section', { class: 'hero nb-hero' },
       water,
       h('div', { class: 'hero-copy' },
@@ -92,6 +94,7 @@
         PW.fx ? PW.fx.words(title) : title,
         h('p', { class: 'hero-sub' }, 'Compress, convert, retouch and cut out images. Merge, split, sign and convert PDFs. It all runs on this device, so your files never leave it and there is nothing to sign up for.'),
         h('label', { class: 'search' }, PW.icon('search', 20), input, h('kbd', null, '/'), count),
+        smart ? smart.el : null,
         popular.length ? h('div', { class: 'nb-pop' }, h('span', null, 'Popular:'), popular.map((t) => h('a', { href: '#/t/' + t.id }, t.name))) : null,
         h('div', { class: 'nb-stats' },
           h('div', { class: 'nb-stat nb-in' }, statNum(PW.REGISTRY.length), h('span', null, 'free tools')),

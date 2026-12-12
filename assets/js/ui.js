@@ -89,6 +89,11 @@
     });
     ui.onPaste(zone, (files) => o.onFiles(o.multiple ? files : files.slice(0, 1)));
     zone.open = () => input.click();
+    // a file picked on the home page's "drop any file" card comes along here
+    if (PW.handoff && PW.handoff.length) {
+      const hf = PW.handoff; PW.handoff = null;
+      setTimeout(() => { if (document.body.contains(zone)) { zone.classList.add('got'); o.onFiles(o.multiple ? hf : hf.slice(0, 1)); } }, 0);
+    }
     return zone;
   };
 
