@@ -165,6 +165,7 @@
     ['pdf-add-date', 'Add Date to PDF', 'pdf', 'calendar', 'Stamp today\'s date, or any date, on PDF pages, as text or a boxed stamp.', 'date stamp received signed time day timestamp'],
     ['pdf-screenshot', 'PDF Screenshot', 'pdf', 'camera', 'Save a sharp picture of a page, or of just the part you mark.', 'screenshot snapshot capture snip crop area picture high resolution page image'],
     ['pdf-page-counter', 'PDF Page Counter', 'pdf', 'files', 'Count the pages in one PDF or a whole pile, with the total.', 'page count counter how many pages total batch files print quote'],
+    ['pdf-page-sizes', 'PDF Page Sizes', 'pdf', 'ruler', 'See the width, height and paper size of every page, with odd sizes grouped.', 'page size dimensions width height a4 letter paper analyzer measure'],
 
     // Quick adjustments
     ['grayscale-image', 'Grayscale', 'adjust', 'droplet', 'Turn colour into black and white, your way.', 'grayscale greyscale black white monochrome'],
