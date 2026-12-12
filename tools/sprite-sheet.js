@@ -209,7 +209,7 @@
   function makeCss(b, o, fmt) {
     const pre = slug(o.prefix || 'sprite'), d = o.density === 2 ? 2 : 1, fn = fileNames(o, fmt);
     const lines = [];
-    lines.push('/* ' + b.frames.length + ' sprites, made with Pixelwell */');
+    lines.push('/* ' + b.frames.length + ' sprites, made with Pocketnimbus */');
     lines.push('.' + pre + ' {', '  display: inline-block;', "  background-image: url('" + (fn.retina ? fn.main : (d === 2 ? fn.hi : fn.main)) + "');", '  background-repeat: no-repeat;');
     if (d === 2) lines.push('  background-size: ' + pxv(b.W / 2) + ' ' + pxv(b.H / 2) + ';');
     lines.push('}');
@@ -228,7 +228,7 @@
       frames[k] = { frame: { x: f.x, y: f.y, w: f.w, h: f.h }, rotated: false, trimmed: f.trimmed,
         spriteSourceSize: f.spriteSourceSize, sourceSize: f.sourceSize, css: slug(o.prefix || 'sprite') + '-' + f.name };
     });
-    return JSON.stringify({ frames, meta: { app: 'Pixelwell', version: '1.0', image: o.density === 2 && !fn.retina ? fn.hi : (fn.retina ? fn.hi : fn.main),
+    return JSON.stringify({ frames, meta: { app: 'Pocketnimbus', version: '1.0', image: o.density === 2 && !fn.retina ? fn.hi : (fn.retina ? fn.hi : fn.main),
       format: 'RGBA8888', size: { w: b.W, h: b.H }, scale: String(o.density === 2 ? 2 : 1) } }, null, 2) + '\n';
   }
   function makeHtml(b, o, fmt) {

@@ -75,7 +75,7 @@
   }
 
   function renderHome() {
-    document.title = 'Pixelwell · Free image tools that never upload your files';
+    document.title = 'Pocketnimbus · Free image and PDF tools that never upload your files';
     const m = PW.clear(main());
     const input = h('input', { type: 'search', class: 'search-input', placeholder: 'Search ' + PW.REGISTRY.length + ' tools: resize, remove background, favicon…', 'aria-label': 'Search tools', value: homeState.q, autocomplete: 'off' });
     const count = h('span', { class: 'search-count mono' });
@@ -158,7 +158,7 @@
     const meta = PW.toolMeta(id);
     if (!meta) return renderNotFound();
     const cat = PW.category(meta.cat);
-    document.title = meta.name + ' · Pixelwell';
+    document.title = meta.name + ' · Pocketnimbus';
     pushRecent(id);
     const m = PW.clear(main());
     const pinBtn = h('button', { type: 'button', class: 'icon-btn pin' + (pins().includes(id) ? ' on' : ''), title: 'Pin to home page', 'aria-pressed': pins().includes(id) },
@@ -205,7 +205,7 @@
    * About
    * ------------------------------------------------------------------ */
   function renderAbout() {
-    document.title = 'About · Pixelwell';
+    document.title = 'About · Pocketnimbus';
     const m = PW.clear(main());
     const libs = [
       ['pdf-lib', 'MIT', 'Writes PDFs for Images to PDF', 'vendor/pdf-lib/LICENSE.md'],
@@ -221,7 +221,7 @@
       h('h1', { class: 'hero-title small' }, 'A quiet workshop ', h('em', null, 'for images.')),
       h('div', { class: 'about-grid' },
         h('div', { class: 'prose' },
-          h('p', null, 'Pixelwell is a collection of ' + PW.REGISTRY.length + ' image tools that run entirely inside your web browser. When you open a file, it is read from your disk into this page’s memory, processed with your own device’s CPU, and saved back to your downloads. No part of it is sent anywhere.'),
+          h('p', null, 'Pocketnimbus is a collection of ' + PW.REGISTRY.length + ' image and PDF tools that run entirely inside your web browser. When you open a file, it is read from your disk into this page’s memory, processed with your own device’s CPU, and saved back to your downloads. No part of it is sent anywhere.'),
           h('p', null, 'Because there is no server doing the work, there are no accounts, no queues, no watermarks and no limits beyond your device’s memory. Once the page has loaded, it keeps working offline.'),
           h('h2', null, 'Good to know'),
           h('ul', null,

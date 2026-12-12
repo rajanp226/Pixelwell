@@ -32,7 +32,7 @@
     }
     if (o.bookmarks) addOutline(out, L, marks);
     if (o.title) out.setTitle(String(o.title));
-    out.setProducer('Pixelwell'); out.setCreator('Pixelwell');
+    out.setProducer('Pocketnimbus'); out.setCreator('Pocketnimbus');
     return out;
   }
 

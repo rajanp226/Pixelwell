@@ -17,7 +17,7 @@
     pico8: { label: 'PICO-8', colors: ['#000000', '#1d2b53', '#7e2553', '#008751', '#ab5236', '#5f574f', '#c2c3c7', '#fff1e8', '#ff004d', '#ffa300', '#ffec27', '#00e436', '#29adff', '#83769c', '#ff77a8', '#ffccaa'] },
     cga: { label: 'CGA', colors: ['#000000', '#0000aa', '#00aa00', '#00aaaa', '#aa0000', '#aa00aa', '#aa5500', '#aaaaaa', '#555555', '#5555ff', '#55ff55', '#55ffff', '#ff5555', '#ff55ff', '#ffff55', '#ffffff'] },
     c64: { label: 'Commodore 64', colors: ['#000000', '#ffffff', '#68372b', '#70a4b2', '#6f3d86', '#588d43', '#352879', '#b8c76f', '#6f4f25', '#433900', '#9a6759', '#444444', '#6c6c6c', '#9ad284', '#6c5eb5', '#959595'] },
-    pw32: { label: 'Pixelwell 32', colors: [
+    pw32: { label: 'Pocketnimbus 32', colors: [
       '#1a1423', '#2e2238', '#4a3352', '#6e4a6b', '#9a6b86', '#c793a4', '#f0c7c4', '#fff4e6',
       '#3b1f1f', '#6b2b26', '#a63c2f', '#d9603b', '#f2934a', '#f7c26b', '#fbe39b',
       '#1f3b2a', '#2f5e3a', '#4a8c43', '#7cbf4e', '#b8e070',
@@ -26,7 +26,7 @@
     onebit: { label: '1-bit', colors: ['#000000', '#ffffff'] },
   };
   const PALETTE_OPTS = [['original', 'Original colours'], ['auto', 'Automatic (best colours)'], ['gameboy', 'Game Boy (4)'], ['nes', 'NES (' + NES.length + ')'], ['pico8', 'PICO-8 (16)'],
-    ['cga', 'CGA (16)'], ['c64', 'Commodore 64 (16)'], ['grayscale', 'Grayscale'], ['onebit', '1-bit (black and white)'], ['pw32', 'Pixelwell 32']];
+    ['cga', 'CGA (16)'], ['c64', 'Commodore 64 (16)'], ['grayscale', 'Grayscale'], ['onebit', '1-bit (black and white)'], ['pw32', 'Pocketnimbus 32']];
 
   const lum = (r, g, b) => 0.2126 * r + 0.7152 * g + 0.0722 * b;
   /** Perceptual-ish colour distance ("redmean"), squared. */

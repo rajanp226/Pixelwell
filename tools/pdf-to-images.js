@@ -187,7 +187,7 @@
   async function samplePdf() {
     const L = await PW.lib('pdflib');
     const doc = await L.PDFDocument.create();
-    doc.setTitle('Pixelwell sample'); doc.setAuthor('Pixelwell');
+    doc.setTitle('Pocketnimbus sample'); doc.setAuthor('Pocketnimbus');
     const font = await doc.embedFont(L.StandardFonts.Helvetica), bold = await doc.embedFont(L.StandardFonts.HelveticaBold);
     const ink = L.rgb(0.12, 0.11, 0.09), soft = L.rgb(0.45, 0.42, 0.38);
     const bytesOf = async (canvas, fmt) => new Uint8Array(await (await PW.encode(canvas, fmt, { quality: 0.86 })).arrayBuffer());
@@ -217,7 +217,7 @@
     }
     p3.drawLine({ start: { x: 60, y: 88 }, end: { x: 780, y: 88 }, thickness: 1.5, color: ink });
     const bytes = await doc.save();
-    return new File([bytes], 'pixelwell-sample.pdf', { type: 'application/pdf' });
+    return new File([bytes], 'pocketnimbus-sample.pdf', { type: 'application/pdf' });
   }
 
   const pad = (n, total) => String(n).padStart(Math.max(2, String(total).length), '0');

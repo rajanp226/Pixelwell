@@ -1,4 +1,6 @@
-# Pixelwell
+# Pocketnimbus
+
+_Formerly called Pixelwell. The repository keeps its old name for now._
 
 101 image tools and 10 PDF tools that run entirely in your browser. Compress, convert, resize, crop, edit, add effects, make mockups, favicons and GIFs, merge, split, compress and number PDFs, turn PDFs into images or text, generate backgrounds and patterns, remove backgrounds, read or strip metadata, and more. Nothing is uploaded: every image and PDF stays on your device, and the site works offline.
 
@@ -87,4 +89,4 @@ Current Chrome, Edge, Firefox and Safari. PDF pages are drawn with pdf.js and PD
 
 ## Credits and licences
 
-Pixelwell's own code is released under the MIT licence (see `LICENSE`). Bundled third-party software and fonts keep their own licences, listed in `THIRD_PARTY.md`.
+Pocketnimbus's own code is released under the MIT licence (see `LICENSE`). Bundled third-party software and fonts keep their own licences, listed in `THIRD_PARTY.md`.

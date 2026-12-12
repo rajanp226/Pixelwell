@@ -113,7 +113,7 @@
     }
     const title = String(o.title || '').trim();
     if (title) doc.setTitle(title, { showInWindowTitleBar: true });
-    doc.setCreator('Pixelwell'); doc.setProducer('Pixelwell (pdf-lib)');
+    doc.setCreator('Pocketnimbus'); doc.setProducer('Pocketnimbus (pdf-lib)');
     doc.setCreationDate(new Date()); doc.setModificationDate(new Date());
     return new Blob([await doc.save()], { type: 'application/pdf' });
   }

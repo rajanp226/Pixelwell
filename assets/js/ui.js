@@ -417,7 +417,7 @@
     if (o.scale) {
       scaleWrap.appendChild(ui.panel([{ type: 'seg', key: 'scale', label: 'Export size', options: (o.scales || [0.5, 1, 2, 3]).map((s) => [s, s + '×']) }], st, () => { estimate(); o.onChange && o.onChange(); }));
     }
-    const filename = () => (o.filename ? o.filename() : 'pixelwell');
+    const filename = () => (o.filename ? o.filename() : 'pocketnimbus');
     const resolveFormat = () => (st.format === 'source' ? (o.sourceFormat && o.sourceFormat()) || 'png' : st.format);
 
     async function makeBlob() {
@@ -855,7 +855,7 @@
         files.push({ name: PW.fileName(sources[i].base + (spec.suffix || ''), safeFmt), blob: await PW.encode(c, safeFmt, { quality: ex.quality / 100 }) });
       }
       progress.set(1, 'Zipping…');
-      PW.download(await PW.zip(files), 'pixelwell-' + id + '.zip');
+      PW.download(await PW.zip(files), 'pocketnimbus-' + id + '.zip');
       progress.set(1, 'Done'); progress.done();
     }
 

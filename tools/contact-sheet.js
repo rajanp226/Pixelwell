@@ -216,7 +216,7 @@
     const PDFLib = await PW.lib('pdflib');
     await fonts(o);
     const doc = await PDFLib.PDFDocument.create();
-    doc.setTitle(String(o.title || '').trim() || 'Contact sheet'); doc.setCreator('Pixelwell');
+    doc.setTitle(String(o.title || '').trim() || 'Contact sheet'); doc.setCreator('Pocketnimbus');
     const P = pdfPlan(sortItems(items, o), o);
     for (let i = 0; i < P.pages; i++) {
       const { canvas } = drawPage(items, o, i, dpi || 200, false);

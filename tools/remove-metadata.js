@@ -457,7 +457,7 @@
         const ready = entries.filter((e) => e.res);
         if (!ready.length) return;
         if (ready.length === 1) { PW.download(blobOf(ready[0]), outName(ready[0])); return; }
-        PW.download(await PW.zip(ready.map((e) => ({ name: outName(e), blob: blobOf(e) }))), 'pixelwell-clean-images.zip');
+        PW.download(await PW.zip(ready.map((e) => ({ name: outName(e), blob: blobOf(e) }))), 'pocketnimbus-clean-images.zip');
       }
       const save = () => PW.store.set('opts:remove-metadata', opts);
 

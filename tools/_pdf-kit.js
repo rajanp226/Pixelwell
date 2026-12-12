@@ -63,7 +63,7 @@
     const tryGet = (fn) => { try { return src[fn](); } catch (e) { return undefined; } };
     const t = tryGet('getTitle'), a = tryGet('getAuthor'), s = tryGet('getSubject'), k = tryGet('getKeywords'), c = tryGet('getCreator'), p = tryGet('getProducer');
     if (t) out.setTitle(t); if (a) out.setAuthor(a); if (s) out.setSubject(s); if (k) out.setKeywords([k]);
-    if (c) out.setCreator(c); out.setProducer(p || 'Pixelwell (pdf-lib)');
+    if (c) out.setCreator(c); out.setProducer(p || 'Pocketnimbus (pdf-lib)');
   };
 
   /** A new document holding the given pages (0-based) of src, in that order. */
@@ -147,7 +147,7 @@
   K.samplePdf = async (count, name) => {
     const L = await K.lib();
     const doc = await L.PDFDocument.create();
-    doc.setTitle('Pixelwell sample'); doc.setAuthor('Pixelwell');
+    doc.setTitle('Pocketnimbus sample'); doc.setAuthor('Pocketnimbus');
     const bold = await doc.embedFont(L.StandardFonts.HelveticaBold), font = await doc.embedFont(L.StandardFonts.Helvetica);
     const tints = ['#e4572e', '#2f5d54', '#d9a66b', '#8fb8de', '#7a5a8c', '#c0504d', '#4f7cac', '#9bbb59'];
     const n = count || 6;
@@ -160,7 +160,7 @@
       p.drawText(big, { x: (W - bw) / 2, y: H / 2 - 110, size: 260, font: bold, color: L.rgb(c.r / 255, c.g / 255, c.b / 255), opacity: 0.85 });
       p.drawText('This is page ' + i + ' of ' + n + '. Try your changes on it, then use your own PDF.', { x: 48, y: 60, size: 12, font, color: L.rgb(0.35, 0.33, 0.3) });
     }
-    return new File([await doc.save()], name || 'pixelwell-sample.pdf', { type: 'application/pdf' });
+    return new File([await doc.save()], name || 'pocketnimbus-sample.pdf', { type: 'application/pdf' });
   };
 
   /* ------------------------------------------------------------------ *

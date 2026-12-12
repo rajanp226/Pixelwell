@@ -27,4 +27,4 @@ http.createServer(async (req, res) => {
   } catch {
     res.writeHead(404, { 'Content-Type': 'text/plain' }); res.end('Not found');
   }
-}).listen(port, '127.0.0.1', () => console.log(`Pixelwell is running at http://localhost:${port}/`));
+}).listen(port, '127.0.0.1', () => console.log(`Pocketnimbus is running at http://localhost:${port}/`));

@@ -1,4 +1,4 @@
-# Pixelwell local server for Windows.
+# Pocketnimbus local server for Windows.
 # Serves this folder at http://localhost:<port>/ using only what ships with Windows (PowerShell + .NET HttpListener).
 # Started by run.bat. Close the window (or press Ctrl+C) to stop it.
 param(
@@ -37,7 +37,7 @@ if (-not $listener) {
 
 $url = "http://localhost:$Port/"
 Write-Host ''
-Write-Host '  Pixelwell is running.' -ForegroundColor Green
+Write-Host '  Pocketnimbus is running.' -ForegroundColor Green
 Write-Host "  Open $url in your browser."
 Write-Host '  Everything stays on this computer. Close this window to stop.'
 Write-Host ''

@@ -126,7 +126,7 @@
     return files;
   }
   function readme(o) {
-    const L = ['App icons made with Pixelwell. Everything was generated in your browser.', ''];
+    const L = ['App icons made with Pocketnimbus. Everything was generated in your browser.', ''];
     if (o.platforms.includes('ios')) L.push('ios/AppIcon.appiconset: drag this folder into Assets.xcassets in Xcode (replace the existing AppIcon). Icons have no alpha channel, as Apple requires.');
     if (o.platforms.includes('watchos')) L.push('watchos/AppIcon.appiconset: goes into the watch app target\'s Assets.xcassets.');
     if (o.platforms.includes('android')) L.push('android/res: merge into app/src/main/res. Adaptive icons (Android 8+) use mipmap-anydpi-v26, older devices use the PNGs. playstore-icon.png is the 512 px store listing icon.');
