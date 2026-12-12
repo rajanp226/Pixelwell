@@ -146,6 +146,7 @@
     ['pdf-booklet', 'PDF Booklet', 'pdf', 'book-open', 'Arrange pages so a printed, folded stack reads as a booklet.', 'booklet imposition saddle stitch fold print zine'],
     ['markdown-to-pdf', 'Markdown to PDF', 'pdf', 'file-code', 'Turn Markdown with headings, lists, bold, links and code into a clean PDF.', 'markdown md to pdf convert readme document'],
     ['pdf-redact', 'Redact PDF', 'pdf', 'eye-off', 'Black out parts of pages for good. The pages become pictures so nothing hidden is left.', 'redact black out hide censor remove sensitive privacy'],
+    ['pdf-sign', 'Sign PDF', 'pdf', 'signature', 'Draw, type or upload your signature and place it on a page.', 'sign signature esign initials fill'],
 
     // Quick adjustments
     ['grayscale-image', 'Grayscale', 'adjust', 'droplet', 'Turn colour into black and white, your way.', 'grayscale greyscale black white monochrome'],
