@@ -273,7 +273,7 @@
 
     m.appendChild(h('section', { class: 'about' },
       h('p', { class: 'eyebrow' }, h('span', { class: 'dot' }), 'About Pocketnimbus'),
-      h('h1', { class: 'hero-title small' }, 'Every tool, ', h('em', null, 'explained.')),
+      (PW.fx ? PW.fx.words : (x) => x)(h('h1', { class: 'hero-title small' }, 'Every tool, ', h('em', null, 'explained.'))),
       h('p', { class: 'ab-lede' }, 'Pocketnimbus is ' + R.length + ' free tools: ' + nImg + ' for images and ' + nPdf + ' for PDFs. They all run inside your web browser, so your files never leave your device. Below is what each tool does and how to use it.'),
       h('ul', { class: 'ab-pills' }, ['Free to use', 'Nothing is uploaded', 'No sign-up', 'No watermarks', 'Works offline once open'].map((x) => h('li', null, PW.icon('check', 15), x))),
 
