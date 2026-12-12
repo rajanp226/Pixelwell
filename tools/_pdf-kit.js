@@ -193,6 +193,47 @@
     try { return await K.thumb(v, 1, max || 1400); } finally { v.destroy(); }
   };
 
+  /** Paper sizes in mm, portrait. Used by Resize PDF Pages and N-up PDF. */
+  K.PAPER = { a3: [297, 420], a4: [210, 297], a5: [148, 210], letter: [215.9, 279.4], legal: [215.9, 355.6], tabloid: [279.4, 431.8] };
+  K.PAPER_OPTIONS = [['a4', 'A4 (210 × 297 mm)'], ['letter', 'US Letter (8.5 × 11 in)'], ['legal', 'US Legal (8.5 × 14 in)'], ['a3', 'A3 (297 × 420 mm)'], ['a5', 'A5 (148 × 210 mm)'], ['tabloid', 'Tabloid (11 × 17 in)']];
+
+  /**
+   * Embed pages of src into out as drawable pieces, each { emb, f } where f is the page's frame.
+   * Only what the page shows (its crop box) is embedded. Links and form fields do not come along.
+   */
+  K.embedPages = async (out, src, indices) => {
+    const pages = src.getPages(), list = [];
+    for (const i of indices) {
+      const page = pages[i], f = K.frame(page);
+      const emb = await out.embedPage(page, { left: f.x, bottom: f.y, right: f.x + f.w, top: f.y + f.h });
+      list.push({ emb, f });
+    }
+    return list;
+  };
+
+  /**
+   * Draw an embedded page (from K.embedPages) on target, upright as the page is shown, inside box { x, y, w, h }.
+   * mode 'fit' keeps proportions and centres it, 'fill' keeps proportions and covers the box (the rest is cut off
+   * at the box), 'stretch' fills the box exactly. Returns the drawn area { x, y, w, h }.
+   */
+  K.placePage = async (target, piece, box, mode) => {
+    const L = await K.lib(), { emb, f } = piece;
+    let sx = box.w / f.vw, sy = box.h / f.vh;
+    if (mode !== 'stretch') sx = sy = mode === 'fill' ? Math.max(sx, sy) : Math.min(sx, sy);
+    const dw = f.vw * sx, dh = f.vh * sy, bx = box.x + (box.w - dw) / 2, by = box.y + (box.h - dh) / 2;
+    // scale along the embedded page's own axes: shown width is its height when it is turned
+    const side = f.rot % 180 !== 0, xs = side ? sy : sx, ys = side ? sx : sy;
+    const ew = f.w * xs, eh = f.h * ys;
+    const at = { 0: [bx, by], 90: [bx, by + ew], 180: [bx + ew, by + eh], 270: [bx + eh, by] }[f.rot];
+    const draw = () => target.drawPage(emb, { x: at[0], y: at[1], xScale: xs, yScale: ys, rotate: L.degrees(-f.rot) });
+    if (mode === 'fill') {
+      target.pushOperators(L.pushGraphicsState(), L.rectangle(box.x, box.y, box.w, box.h), L.clip(), L.endPath());
+      draw();
+      target.pushOperators(L.popGraphicsState());
+    } else draw();
+    return { x: bx, y: by, w: dw, h: dh };
+  };
+
   /* ------------------------------------------------------------------ *
    * Page grid
    * ------------------------------------------------------------------ */

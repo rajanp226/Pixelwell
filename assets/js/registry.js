@@ -131,6 +131,8 @@
     ['pdf-remove-metadata', 'Remove PDF Metadata', 'pdf', 'eraser', 'See and remove the title, author, app and dates stored in a PDF.', 'pdf metadata properties author title privacy clean strip'],
     ['pdf-crop', 'Crop PDF', 'pdf', 'crop', 'Trim the edges of PDF pages by the amount you set, with a live preview.', 'pdf crop trim margins cut edges'],
     ['pdf-margins', 'Add PDF Margins', 'pdf', 'square-dashed', 'Add white space around PDF pages for binding, notes or printing.', 'pdf margins padding white space binding gutter'],
+    ['pdf-resize', 'Resize PDF Pages', 'pdf', 'scaling', 'Change PDF pages to A4, Letter or another size and fit the content.', 'pdf resize page size a4 letter scale fit'],
+    ['pdf-n-up', 'N-up PDF', 'pdf', 'layout-grid', 'Put 2, 4, 6, 8 or 9 PDF pages on each sheet to save paper.', 'pdf n-up pages per sheet 2-up 4-up handout print'],
 
     // Quick adjustments
     ['grayscale-image', 'Grayscale', 'adjust', 'droplet', 'Turn colour into black and white, your way.', 'grayscale greyscale black white monochrome'],
