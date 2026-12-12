@@ -160,6 +160,7 @@
     'pdf-screenshot': 'Drop a PDF, click a page, drag a box around the part you want (or take the whole page), pick 150 to 600 DPI, then download or copy.',
     'pdf-page-counter': 'Drop one PDF or many. Each file\'s page count shows with the total; save the list as a CSV or copy it.',
     'pdf-page-sizes': 'Drop a PDF to see each page\'s size and paper name; pick mm, inches, points or pixels and save the list as a CSV.',
+    'word-to-pdf': 'Drop a .docx file, check the preview, pick paper, font and margins, then download. Older .doc files need saving as .docx first.',
     // Generators
     'background-generator': 'Pick colours and a style, set the size, then download.',
     'mesh-gradient-generator': 'Pick a palette, adjust blend and softness, set the size, then download.',
