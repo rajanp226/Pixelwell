@@ -151,6 +151,9 @@
     'pdf-to-html': 'Drop a PDF and choose reflowing text or the original layout, then save the .html.',
     'pdf-attachments': 'Drop a PDF to list its files, then save, remove or add some.',
     'pdf-presentation': 'Drop a PDF, press Present, and use the arrow keys; F for full screen.',
+    'pdf-to-jpg': 'Drop a PDF, tick the pages you want, pick Screen, Standard or Print sharpness, then download.',
+    'pdf-to-png': 'Drop a PDF, tick the pages, pick a sharpness, and turn on a see-through background if you need one.',
+    'pdf-to-webp': 'Drop a PDF, tick the pages, pick a sharpness and quality, then download small WebP files.',
     // Generators
     'background-generator': 'Pick colours and a style, set the size, then download.',
     'mesh-gradient-generator': 'Pick a palette, adjust blend and softness, set the size, then download.',

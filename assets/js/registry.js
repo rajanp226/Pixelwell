@@ -157,6 +157,9 @@
     ['pdf-to-html', 'PDF to HTML', 'pdf', 'file-code-2', 'Turn the text of a PDF into a simple web page.', 'pdf to html web page convert text'],
     ['pdf-attachments', 'PDF Attachments', 'pdf', 'paperclip', 'See and save the files tucked inside a PDF.', 'attachments embedded files extract portfolio'],
     ['pdf-presentation', 'PDF Presentation', 'pdf', 'presentation', 'Show a PDF as full-screen slides, with a timer and keyboard controls.', 'presentation slides slideshow present fullscreen'],
+    ['pdf-to-jpg', 'PDF to JPG', 'pdf', 'file-image', 'Save PDF pages as JPG pictures, at the sharpness you pick.', 'pdf to jpg jpeg image picture convert pages photo'],
+    ['pdf-to-png', 'PDF to PNG', 'pdf', 'image', 'Save PDF pages as crisp PNG pictures, with a see-through background if you like.', 'pdf to png image picture convert pages lossless transparent'],
+    ['pdf-to-webp', 'PDF to WebP', 'pdf', 'images', 'Save PDF pages as small WebP pictures for the web.', 'pdf to webp image picture convert pages web small'],
 
     // Quick adjustments
     ['grayscale-image', 'Grayscale', 'adjust', 'droplet', 'Turn colour into black and white, your way.', 'grayscale greyscale black white monochrome'],
