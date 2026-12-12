@@ -155,6 +155,7 @@
     ['pdf-annotate', 'Annotate PDF', 'pdf', 'message-square-plus', 'Add notes, highlights, boxes and arrows to pages.', 'annotate comment note highlight markup draw arrow'],
     ['html-to-pdf', 'HTML to PDF', 'pdf', 'code', 'Turn HTML into a clean, paged PDF with real text.', 'html web page to pdf convert'],
     ['pdf-to-html', 'PDF to HTML', 'pdf', 'file-code-2', 'Turn the text of a PDF into a simple web page.', 'pdf to html web page convert text'],
+    ['pdf-to-markdown', 'PDF to Markdown', 'pdf', 'file-text', 'Turn the text of a PDF into a Markdown file with headings, lists and links.', 'pdf to markdown md convert text headings notes'],
     ['pdf-attachments', 'PDF Attachments', 'pdf', 'paperclip', 'See and save the files tucked inside a PDF.', 'attachments embedded files extract portfolio'],
     ['pdf-presentation', 'PDF Presentation', 'pdf', 'presentation', 'Show a PDF as full-screen slides, with a timer and keyboard controls.', 'presentation slides slideshow present fullscreen'],
     ['pdf-to-jpg', 'PDF to JPG', 'pdf', 'file-image', 'Save PDF pages as JPG pictures, at the sharpness you pick.', 'pdf to jpg jpeg image picture convert pages photo'],
