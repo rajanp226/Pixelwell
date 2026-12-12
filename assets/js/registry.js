@@ -144,6 +144,7 @@
     ['pdf-word-count', 'PDF Word Counter', 'pdf', 'whole-word', 'Count the words, characters and lines in a PDF, page by page.', 'word count counter characters statistics length reading time'],
     ['pdf-info', 'PDF Info', 'pdf', 'info', 'See everything about a PDF: version, page sizes, fonts, images, attachments, links and metadata.', 'info inspector structure version fonts page size dimensions attachments analyze'],
     ['pdf-booklet', 'PDF Booklet', 'pdf', 'book-open', 'Arrange pages so a printed, folded stack reads as a booklet.', 'booklet imposition saddle stitch fold print zine'],
+    ['markdown-to-pdf', 'Markdown to PDF', 'pdf', 'file-code', 'Turn Markdown with headings, lists, bold, links and code into a clean PDF.', 'markdown md to pdf convert readme document'],
 
     // Quick adjustments
     ['grayscale-image', 'Grayscale', 'adjust', 'droplet', 'Turn colour into black and white, your way.', 'grayscale greyscale black white monochrome'],
