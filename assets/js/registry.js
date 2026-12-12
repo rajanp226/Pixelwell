@@ -137,6 +137,9 @@
     ['pdf-delete-blank', 'Delete Blank Pages', 'pdf', 'file-x', 'Find empty pages in a PDF and remove them in one go.', 'pdf blank empty pages remove scan clean'],
     ['pdf-flatten', 'Flatten PDF', 'pdf', 'layers', 'Turn filled-in form fields into plain page content so they cannot be changed.', 'pdf flatten form fields fillable lock annotations'],
     ['text-to-pdf', 'Text to PDF', 'pdf', 'file-type', 'Turn plain text or a .txt file into a tidy PDF with the page size and font you pick.', 'text txt to pdf convert document notes'],
+    ['pdf-reverse', 'Reverse PDF', 'pdf', 'arrow-down-up', 'Put the pages in the opposite order, last page first.', 'reverse flip order backwards pages scan'],
+    ['pdf-odd-even', 'Odd or Even Pages', 'pdf', 'list-ordered', 'Keep only the odd or only the even pages, for printing two-sided by hand.', 'odd even pages duplex print double sided'],
+    ['pdf-duplicate-pages', 'Duplicate PDF Pages', 'pdf', 'copy', 'Repeat pages: each one twice in a row, or the whole set again.', 'duplicate repeat copy pages twice'],
 
     // Quick adjustments
     ['grayscale-image', 'Grayscale', 'adjust', 'droplet', 'Turn colour into black and white, your way.', 'grayscale greyscale black white monochrome'],
