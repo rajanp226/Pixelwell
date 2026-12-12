@@ -35,6 +35,7 @@ async function main() {
   await new Promise((r) => dom.window.addEventListener('load', r));
   const w = dom.window, PW = w.PW, doc = w.document;
   w.scrollTo = () => {};
+  if (w.crypto && !w.crypto.subtle) Object.defineProperty(w.crypto, 'subtle', { value: require('crypto').webcrypto.subtle });
   w.HTMLElement.prototype.setPointerCapture = () => {};
 
   // --- polyfills for things jsdom does not implement -------------------

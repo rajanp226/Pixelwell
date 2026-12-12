@@ -147,6 +147,10 @@
     ['markdown-to-pdf', 'Markdown to PDF', 'pdf', 'file-code', 'Turn Markdown with headings, lists, bold, links and code into a clean PDF.', 'markdown md to pdf convert readme document'],
     ['pdf-redact', 'Redact PDF', 'pdf', 'eye-off', 'Black out parts of pages for good. The pages become pictures so nothing hidden is left.', 'redact black out hide censor remove sensitive privacy'],
     ['pdf-sign', 'Sign PDF', 'pdf', 'signature', 'Draw, type or upload your signature and place it on a page.', 'sign signature esign initials fill'],
+    ['pdf-protect', 'Protect PDF', 'pdf', 'lock', 'Add a password that is needed to open the PDF, with optional limits on printing and copying.', 'password protect encrypt lock secure aes'],
+    ['pdf-unlock', 'Unlock PDF', 'pdf', 'lock-open', 'Take the password and limits off a PDF you can open.', 'unlock remove password decrypt unprotect restrictions'],
+    ['pdf-restrict', 'Restrict PDF', 'pdf', 'shield', 'Stop printing, copying or changes, while anyone can still open it.', 'restrict permissions no print no copy owner password'],
+    ['pdf-change-password', 'Change PDF Password', 'pdf', 'key-round', 'Swap the password of a locked PDF for a new one.', 'change password new password update lock'],
 
     // Quick adjustments
     ['grayscale-image', 'Grayscale', 'adjust', 'droplet', 'Turn colour into black and white, your way.', 'grayscale greyscale black white monochrome'],
