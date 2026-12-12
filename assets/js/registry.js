@@ -8,6 +8,7 @@
   PW.CATEGORIES = [
     { id: 'optimize', name: 'Optimize & batch', short: 'Optimize', icon: 'package', tint: 'pine', blurb: 'Smaller files, the right size, many at once.' },
     { id: 'convert', name: 'Formats & PDF', short: 'Formats', icon: 'file-image', tint: 'plum', blurb: 'One-click conversions, SVG to PNG, and images in and out of PDFs.' },
+    { id: 'pdf', name: 'PDF tools', short: 'PDF', icon: 'file-text', tint: 'persimmon', blurb: 'Merge, split, compress, number and tidy up PDFs, page by page.' },
     { id: 'edit', name: 'Edit & adjust', short: 'Edit', icon: 'sliders-horizontal', tint: 'persimmon', blurb: 'Crop, rotate, retouch and fine-tune.' },
     { id: 'adjust', name: 'Quick adjustments', short: 'Adjust', icon: 'contrast', tint: 'sky', blurb: 'One job each: grayscale, invert, hue, gamma and more.' },
     { id: 'effects', name: 'Effects & filters', short: 'Effects', icon: 'sparkles', tint: 'plum', blurb: 'Looks, textures and stylised treatments.' },
@@ -114,6 +115,18 @@
     ['svg-to-png', 'SVG to PNG', 'convert', 'code-xml', 'Render SVG at any size or scale as a crisp PNG.', 'svg vector png rasterize render'],
     ['pdf-to-images', 'PDF to Images', 'convert', 'file-scan', 'Turn each PDF page into a PNG or JPG.', 'pdf pages png jpg render convert'],
     ['pdf-images', 'Extract Images from PDF', 'convert', 'file-box', 'Pull out the pictures embedded in a PDF.', 'pdf extract images pictures embedded'],
+
+    // PDF tools
+    ['pdf-merge', 'Merge PDF', 'pdf', 'files', 'Join several PDFs into one, in the order you choose.', 'pdf merge combine join append documents'],
+    ['pdf-split', 'Split PDF', 'pdf', 'scissors', 'Split a PDF by page ranges, every page or every few pages.', 'pdf split separate break pages ranges'],
+    ['pdf-compress', 'Compress PDF', 'pdf', 'file-down', 'Make a PDF smaller by tidying it and shrinking its pictures.', 'pdf compress reduce size smaller shrink optimize'],
+    ['pdf-rotate', 'Rotate PDF', 'pdf', 'rotate-cw', 'Turn all pages, or just some, by 90, 180 or 270 degrees.', 'pdf rotate turn pages landscape portrait'],
+    ['pdf-delete-pages', 'Delete PDF Pages', 'pdf', 'trash-2', 'Remove the pages you do not need.', 'pdf delete remove pages'],
+    ['pdf-reorder', 'Reorder PDF Pages', 'pdf', 'arrow-down-up', 'Drag pages into a new order, or reverse them.', 'pdf reorder rearrange sort move pages organize reverse'],
+    ['pdf-extract-pages', 'Extract PDF Pages', 'pdf', 'file-output', 'Copy chosen pages into a new PDF, or one PDF per page.', 'pdf extract pages select save copy'],
+    ['pdf-page-numbers', 'Add Page Numbers', 'pdf', 'hash', 'Number the pages, with the position, style and start you choose.', 'pdf page numbers numbering paginate footer'],
+    ['pdf-watermark', 'Watermark PDF', 'pdf', 'stamp', 'Stamp text across pages: angle, opacity, size and tiling.', 'pdf watermark stamp draft confidential text'],
+    ['pdf-to-text', 'PDF to Text', 'pdf', 'text', 'Pull out the text of a PDF, page by page, to copy or save.', 'pdf text extract copy txt words'],
 
     // Quick adjustments
     ['grayscale-image', 'Grayscale', 'adjust', 'droplet', 'Turn colour into black and white, your way.', 'grayscale greyscale black white monochrome'],

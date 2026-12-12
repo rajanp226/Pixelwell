@@ -1,6 +1,6 @@
 # Pixelwell
 
-101 image tools that run entirely in your browser. Compress, convert, resize, crop, edit, add effects, make mockups, favicons and GIFs, turn PDFs into images, generate backgrounds and patterns, remove backgrounds, read or strip metadata, and more. Nothing is uploaded: every image stays on your device, and the site works offline.
+101 image tools and 10 PDF tools that run entirely in your browser. Compress, convert, resize, crop, edit, add effects, make mockups, favicons and GIFs, merge, split, compress and number PDFs, turn PDFs into images or text, generate backgrounds and patterns, remove backgrounds, read or strip metadata, and more. Nothing is uploaded: every image and PDF stays on your device, and the site works offline.
 
 - Plain HTML, CSS and JavaScript. No build step, no server code, no tracking, no network requests.
 - Every library is bundled in `vendor/` with its licence.
@@ -20,7 +20,7 @@
 
 It is a static site, so any static host works. Upload the whole folder as it is.
 
-- **GitHub Pages:** in the repository settings, open Pages, choose "Deploy from a branch", pick `main` and `/ (root)`, and save. The site appears at `https://<user>.github.io/<repo>/`. The `.nojekyll` file is already there.
+- **GitHub Pages:** in the repository settings, open Pages, choose "Deploy from a branch", pick a branch (`main`, or a `gh-pages` copy of it) and `/ (root)`, and save. The site appears at `https://<user>.github.io/<repo>/`. The `.nojekyll` file is already there.
 - **Netlify:** drag the folder onto app.netlify.com/drop, or connect the repository. `netlify.toml` already sets the publish folder and useful headers. No build command is needed.
 - **Cloudflare Pages, Vercel, any web server:** publish the folder root. No build command, no output directory other than the root.
 
@@ -31,6 +31,7 @@ Links use the `#/t/<tool-id>` form, so no server rewrites are needed.
 | Group | Tools |
 |---|---|
 | Optimize and batch | Image Compressor, Image Converter, Image Resizer, Batch Processor, Images to PDF, GIF Maker, GIF Frame Extractor, Image to Base64, Image Optimizer, Batch Resize, Batch Convert, Batch Compress, Batch Rotate, Batch Crop to Ratio, Rotate Flip and Crop |
+| PDF tools | Merge PDF, Split PDF, Compress PDF, Rotate PDF Pages, Delete PDF Pages, Reorder PDF Pages, Extract PDF Pages, Add Page Numbers, Watermark PDF, PDF to Text |
 | Formats and PDF | JPG to PNG, PNG to JPG, JPG to WebP, PNG to WebP, WebP to JPG, WebP to PNG, AVIF to JPG, AVIF to PNG, BMP to PNG, GIF to PNG, SVG to PNG, PDF to Images, Extract Images from PDF |
 | Edit and adjust | Photo Editor, Image Cropper, Rotate and Flip, Blur Image, Sharpen Image, Vignette, Film Grain, Webcam Photo |
 | Quick adjustments | Grayscale, Sepia, Invert Colours, Posterize, Threshold, Emboss, Colorize, Gamma Correction, Hue Shift, Solarize, Pixelate, Flip Image |
@@ -56,6 +57,7 @@ assets/js/registry.js the list of tools (id, name, group, icon, description)
 assets/js/app.js      home page, tool pages, search, router
 assets/js/icons.js    Lucide icons used by the site (generated)
 tools/<id>.js         one file per tool
+tools/_pdf-kit.js     shared code for the PDF tools (page grid, previews, text placement)
 vendor/               bundled libraries and fonts, each with its licence
 tests/                headless tests for every tool
 docs/TOOL-GUIDE.md    how to write a tool
@@ -77,11 +79,11 @@ node run-tools.cjs            # every tool
 node run-tools.cjs vignette   # just one
 ```
 
-The runner loads the real site in jsdom with a real canvas. For every tool it tries each option value, mounts the tool with a sample image, and runs the tool's own checks on the output (pixel values, file bytes, ZIP and PDF contents, GIF frames, and so on). Sample images are in `tests/samples`. WebP and AVIF encoding cannot be tested in Node, so those paths are covered only in real browsers.
+The runner loads the real site in jsdom with a real canvas. For every tool it tries each option value, mounts the tool with a sample image, and runs the tool's own checks on the output (pixel values, file bytes, ZIP and PDF contents, GIF frames, and so on). Sample images and PDFs are in `tests/samples`; `tests/make-pdf-samples.py` rebuilds the PDFs (needs Python with reportlab and Pillow, and LibreOffice for `office.pdf`). WebP and AVIF encoding cannot be tested in Node, so those paths are covered only in real browsers.
 
 ## Browser support
 
-Current Chrome, Edge, Firefox and Safari. PDF pages are drawn with pdf.js; a PDF that relies on fonts it does not embed is drawn with your system's fonts. Webcam Photo needs camera permission and a secure page (https or localhost, which run.bat gives you). AVIF export appears only in browsers that can encode it (Chrome and Edge at the time of writing); WebP export is not available in older Safari versions. The site hides formats your browser cannot save.
+Current Chrome, Edge, Firefox and Safari. PDF pages are drawn with pdf.js and PDFs are edited with pdf-lib. Password-locked PDFs can be read by PDF to Text and PDF to Images if you know the password, but the editing tools cannot change them. Page numbers and watermarks use the standard PDF fonts, which cover Latin letters only; a PDF that relies on fonts it does not embed is drawn with your system's fonts. Webcam Photo needs camera permission and a secure page (https or localhost, which run.bat gives you). AVIF export appears only in browsers that can encode it (Chrome and Edge at the time of writing); WebP export is not available in older Safari versions. The site hides formats your browser cannot save.
 
 ## Credits and licences
 
