@@ -5,8 +5,8 @@
   const PW = window.PW;
   const h = PW.h;
   const IMG = ['jpg', 'jpeg', 'png', 'webp', 'gif', 'bmp', 'avif', 'svg', 'ico', 'tif', 'tiff', 'heic', 'heif'];
-  const DOCS = { docx: ['word-to-pdf'], html: ['html-to-pdf'], htm: ['html-to-pdf'], md: ['markdown-to-pdf'], markdown: ['markdown-to-pdf'], txt: ['text-to-pdf', 'markdown-to-pdf'] };
-  const DOC_TOOLS = ['word-to-pdf', 'html-to-pdf', 'markdown-to-pdf', 'text-to-pdf'];
+  const DOCS = { docx: ['word-to-pdf'], html: ['html-to-pdf'], htm: ['html-to-pdf'], md: ['markdown-to-pdf'], markdown: ['markdown-to-pdf'], txt: ['text-to-pdf', 'markdown-to-pdf'], pptx: ['powerpoint-to-pdf'] };
+  const DOC_TOOLS = ['powerpoint-to-pdf', 'word-to-pdf', 'html-to-pdf', 'markdown-to-pdf', 'text-to-pdf'];
   const TOP_PDF = ['pdf-viewer', 'pdf-compress', 'pdf-merge', 'pdf-split', 'pdf-organize', 'pdf-to-jpg', 'pdf-sign', 'pdf-protect', 'pdf-to-text', 'pdf-rotate', 'pdf-watermark', 'pdf-page-numbers'];
   const TOP_IMG = ['image-compress', 'image-resize', 'image-convert', 'remove-background', 'image-crop', 'images-to-pdf', 'image-rotate', 'image-watermark', 'remove-metadata', 'image-to-ico'];
 
@@ -16,10 +16,11 @@
     if (e === 'pdf' || t === 'application/pdf') return 'pdf';
     if (DOCS[e]) return e === 'htm' ? 'html' : e === 'markdown' ? 'md' : e;
     if (e === 'doc') return 'doc';
+    if (e === 'ppt') return 'ppt';
     if (t.startsWith('image/') || IMG.includes(e)) return 'image';
     return 'other';
   }
-  const LABEL = { pdf: 'PDF', image: 'Image', docx: 'Word document', html: 'Web page', md: 'Markdown file', txt: 'Text file', doc: 'Old Word document', other: 'File' };
+  const LABEL = { pdf: 'PDF', image: 'Image', docx: 'Word document', pptx: 'PowerPoint file', ppt: 'Old PowerPoint file', html: 'Web page', md: 'Markdown file', txt: 'Text file', doc: 'Old Word document', other: 'File' };
 
   /** The tools that fit these files, best first. */
   function suggest(files) {
@@ -46,7 +47,7 @@
     const input = h('input', { type: 'file', multiple: true, hidden: true });
     const zone = h('div', { class: 'nb-drop', role: 'button', tabindex: '0', 'aria-label': 'Drop any file, or choose one' },
       h('span', { class: 'nb-drop-icon' }, PW.icon('upload', 26)),
-      h('span', { class: 'nb-drop-text' }, h('b', null, 'Drop any file here'), h('small', null, 'or click to choose one. Images, PDFs, Word, HTML, Markdown and text. I’ll show what you can do with it.')),
+      h('span', { class: 'nb-drop-text' }, h('b', null, 'Drop any file here'), h('small', null, 'or click to choose one. Images, PDFs, Word, PowerPoint, HTML, Markdown and text. I’ll show what you can do with it.')),
       input);
     const open = () => input.click();
     zone.addEventListener('click', (e) => { if (e.target !== input) open(); });
@@ -60,9 +61,9 @@
       out.appendChild(h('p', { class: 'nb-drop-what' }, PW.icon(kind === 'pdf' ? 'file-text' : kind === 'image' ? 'image' : 'file', 16),
         h('b', null, name), ' · ' + LABEL[kind] + (files.length > 1 ? 's' : '') + ' · ' + size(files.reduce((a, f) => a + (f.size || 0), 0))));
       if (!list.length) {
-        out.appendChild(h('p', { class: 'nb-drop-none' }, kind === 'doc'
-          ? 'This is an old .doc file. Open it in Word or Google Docs, save it as .docx, then drop it here again.'
-          : 'Pocketnimbus can’t open this kind of file yet. It works with images, PDFs, Word (.docx), HTML, Markdown and text files.'));
+        out.appendChild(h('p', { class: 'nb-drop-none' }, kind === 'doc' || kind === 'ppt'
+          ? (kind === 'doc' ? 'This is an old .doc file. Open it in Word or Google Docs, save it as .docx, then drop it here again.' : 'This is an old .ppt file. Open it in PowerPoint or Google Slides, save it as .pptx, then drop it here again.')
+          : 'Pocketnimbus can’t open this kind of file yet. It works with images, PDFs, Word (.docx), PowerPoint (.pptx), HTML, Markdown and text files.'));
         return;
       }
       out.appendChild(h('p', { class: 'nb-drop-ask' }, 'What would you like to do?'));
