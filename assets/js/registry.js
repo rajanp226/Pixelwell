@@ -142,6 +142,7 @@
     ['pdf-duplicate-pages', 'Duplicate PDF Pages', 'pdf', 'copy', 'Repeat pages: each one twice in a row, or the whole set again.', 'duplicate repeat copy pages twice'],
     ['pdf-bates', 'Bates Numbering', 'pdf', 'hash', 'Stamp a running label like CASE-000123 on every page.', 'bates numbering legal label stamp sequence discovery'],
     ['pdf-word-count', 'PDF Word Counter', 'pdf', 'whole-word', 'Count the words, characters and lines in a PDF, page by page.', 'word count counter characters statistics length reading time'],
+    ['pdf-info', 'PDF Info', 'pdf', 'info', 'See everything about a PDF: version, page sizes, fonts, images, attachments, links and metadata.', 'info inspector structure version fonts page size dimensions attachments analyze'],
 
     // Quick adjustments
     ['grayscale-image', 'Grayscale', 'adjust', 'droplet', 'Turn colour into black and white, your way.', 'grayscale greyscale black white monochrome'],
