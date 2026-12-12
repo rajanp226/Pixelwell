@@ -68,7 +68,6 @@
     const chips = h('nav', { class: 'cat-chips', 'aria-label': 'Categories' });
 
     const nPdf = PW.REGISTRY.filter((t) => t.cat === 'pdf').length;
-    const water = h('canvas', { class: 'nb-water', 'aria-hidden': 'true' });
     const title = h('h1', { class: 'hero-title' }, 'Every file chore, ', h('em', null, 'handled'), ' in your browser.');
     const statNum = (n) => { const b = h('b', null, '0'); b.dataset.n = n; return b; };
     const popular = ['image-compress', 'remove-background', 'image-resize', 'pdf-merge', 'pdf-compress', 'pdf-to-jpg']
@@ -88,7 +87,6 @@
     const smart = PW.smartDrop ? PW.smartDrop.card() : null;
     PW.handoff = null;
     const hero = h('section', { class: 'hero nb-hero' },
-      water,
       h('div', { class: 'hero-copy' },
         h('p', { class: 'eyebrow' }, h('span', { class: 'dot' }), PW.REGISTRY.length + ' tools · works offline · nothing uploaded'),
         PW.fx ? PW.fx.words(title) : title,
@@ -164,7 +162,6 @@
     if (PW.fx) {
       PW.fx.observe(m);
       PW.$$('[data-n]', hero).forEach((b) => PW.fx.count(b, +b.dataset.n));
-      PW.fx.water(water);
     } else PW.$$('[data-n]', hero).forEach((b) => { b.textContent = b.dataset.n; });
     app.focusSearch = () => input.focus();
   }
