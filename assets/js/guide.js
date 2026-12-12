@@ -156,6 +156,7 @@
     'pdf-to-webp': 'Drop a PDF, tick the pages, pick a sharpness and quality, then download small WebP files.',
     'pdf-viewer': 'Drop a PDF and scroll. Zoom from the bar, type a page number to jump, and search or use bookmarks on the right.',
     'pdf-organize': 'Drop a PDF, click a page, then duplicate it, add a blank page or another PDF; drag, turn or remove pages, then download.',
+    'pdf-add-date': 'Drop a PDF, pick today or type a date, choose a style and a corner, add a word like Received if you want, then download.',
     // Generators
     'background-generator': 'Pick colours and a style, set the size, then download.',
     'mesh-gradient-generator': 'Pick a palette, adjust blend and softness, set the size, then download.',
