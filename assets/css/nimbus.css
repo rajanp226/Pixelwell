@@ -223,3 +223,8 @@ body::before, body::after { display: none; }
 .promise { background: #1f1c18; }
 .promise::after { display: none; }
 .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
+/* category tabs: each tab keeps its full width so the count stays inside it; the row scrolls sideways */
+.cat-chips { overflow-x: auto; -webkit-overflow-scrolling: touch; padding: 2px 2px 4px; }
+.cat-chip { flex: 0 0 auto; min-width: max-content; padding: 8px 14px 8px 12px; }
+.cat-chip:hover { transform: none; }
+.cat-chip .n { flex: none; margin: 0; }
